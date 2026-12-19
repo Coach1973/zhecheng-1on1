@@ -55,6 +55,8 @@ textarea.answer{width:100%;min-height:150px;font-size:23px;line-height:1.65;font
 a.btn{display:flex;align-items:center;justify-content:center;text-decoration:none;text-align:center}
 .steps{font-size:24px;line-height:1.8;text-align:left;background:#fdf3da;border:2px dashed #c9ab72;border-radius:20px;padding:18px 24px;margin:18px 0}
 .steps b{color:#8a5a00}
+.modelbtn{display:flex;align-items:center;justify-content:center;text-decoration:none;text-align:center;width:100%;min-height:88px;font-size:27px;font-weight:900;font-family:inherit;color:#fffaf0;background:linear-gradient(180deg,#8a5a1e,#6d4510);border:3px solid #4a2f1d;border-radius:24px;cursor:pointer;padding:16px;margin:14px 0 6px}
+.stepnote{font-size:20px;color:#6d4f30;margin:0 0 8px;text-align:center}
 .commands{background:#fdf3da;border:2px dashed #c9ab72;border-radius:20px;padding:20px 24px;margin:26px 0}
 .commands h2,.section h2{font-size:30px;margin:0 0 12px;color:#4a2f1d}
 .commands ul{margin:0;padding-left:1.3em}
@@ -108,13 +110,23 @@ footer p{margin:0}
     <div class="steps" aria-label="開始前檢查清單">
       <b>開始前檢查清單：</b>耳機或喇叭、麥克風、一個安靜舒服、只有自己一個人的地方。順序不要跳，先做第一站建立信任，再一站一站往下走。
     </div>
-    <h2 class="qtitle">主力方式：ChatGPT 語音訪談</h2>
-    <p class="qprompt">三步就好：<b>1. 點下面大按鈕</b>（指令會先填好）→ <b>2. 在 ChatGPT 按語音模式</b> → <b>3. 說「開始」</b>，就可以像聊天一樣一問一答。</p>
-    <a class="bigbtn" id="chatgptLink" href="https://chatgpt.com/" target="_blank" rel="noopener" aria-label="用 ChatGPT 語音開始訪談，點開後指令會先填好，再按語音模式說開始" style="display:flex;align-items:center;justify-content:center;text-decoration:none;text-align:center">用 ChatGPT 語音開始訪談</a>
-    <p class="sub">老實說：這一頁不能直接控制 ChatGPT 的麥克風，需要哲誠自己按一次語音模式。第一次使用，最好有協助者在旁邊陪一次，之後就熟了。需要哲誠自己的 ChatGPT 帳號。</p>
-    <button class="btn" id="copyPromptBtnTop" type="button" style="width:100%;margin-top:14px">一鍵複製完整訪談指令</button>
-    <h2 class="qtitle" style="margin-top:34px">備用方式：這一頁聽寫訪談</h2>
-    <p class="qprompt">不用 ChatGPT 帳號的備用方式：這一頁唸題目，你用 iPhone 鍵盤麥克風聽寫回答。好處是答案會自動存在這台裝置、自動整理成表格，最後可以直接傳給大樹教練。</p>
+    <h2 class="qtitle">主力方式：AI 語音訪談</h2>
+    <p class="qprompt">指令是模型通用版，<b>ChatGPT、Gemini、Grok、Claude</b> 哪個有額度就用哪個，貼上都能跑。三步就好：<b>1. 點下面任一大按鈕</b>（指令會先填好，也會同時複製起來當保險）→ <b>2. 在那個 AI 按語音模式</b> → <b>3. 說「開始」</b>，就可以像聊天一樣一問一答。如果打開是空的，把剛複製的指令貼上就好。</p>
+    <a class="modelbtn" id="chatgptLink" href="https://chatgpt.com/" target="_blank" rel="noopener" aria-label="用 ChatGPT 語音開始訪談，點開後指令會先填好，再按語音模式說開始">用 ChatGPT 語音訪談</a>
+    <p class="stepnote">點開 → 按語音模式 → 說「開始」</p>
+    <button class="modelbtn" id="geminiBtn" type="button" aria-label="用 Gemini 語音訪談，按下會先複製指令，再打開 Gemini，貼上後開 Gemini Live 語音">用 Gemini 語音訪談</button>
+    <p class="stepnote">按下先複製指令 → 開 Gemini 貼上 → 開 Gemini Live 語音（手機 App、免費版可用）</p>
+    <a class="modelbtn" id="grokLink" href="https://grok.com/" target="_blank" rel="noopener" aria-label="用 Grok 語音開始訪談，點開後指令會先填好，再按語音模式說開始">用 Grok 語音訪談</a>
+    <p class="stepnote">點開 → 按語音模式 → 說「開始」</p>
+    <a class="modelbtn" id="claudeLink" href="https://claude.ai/new" target="_blank" rel="noopener" aria-label="用 Claude 語音開始訪談，點開後指令會先填好，再按語音模式說開始">用 Claude 語音訪談</a>
+    <p class="stepnote">點開 → 按語音模式 → 說「開始」</p>
+    <p class="sub">老實說：這一頁不能直接控制任何 AI 的麥克風，需要哲誠自己按一次語音模式。第一次使用，最好有協助者在旁邊陪一次，之後就熟了。需要哲誠自己的帳號。</p>
+    <div class="steps" aria-label="額度建議">
+      <b>給協助者的額度建議：</b>免費版 ChatGPT 語音額度有限，而且不公布分鐘數，可能聊到一半就停。Gemini Live 免費、額度每 5 小時刷新，適合分頁做。建議一次做一頁（用下方分頁指令），每頁做完，請 AI 輸出「接力摘要」存起來；額度中斷換另一個 AI 時，貼上接力摘要加下一頁指令，就能接著做。
+    </div>
+    <button class="btn" id="copyPromptBtnTop" type="button" style="width:100%;margin-top:14px">一鍵複製完整訪談指令（通用版）</button>
+    <h2 class="qtitle" style="margin-top:34px">保證路徑：這一頁聽寫訪談</h2>
+    <p class="qprompt">完全不用 AI 額度、不用帳號的保證路徑：AI 額度用完，也能在這一頁完成整份表格。這一頁唸題目，你用 iPhone 鍵盤麥克風聽寫回答，答案自動存在這台裝置、自動整理成表格，最後可以直接傳給大樹教練。</p>
     <p class="progress" id="progressText">一共四頁、約 36 題</p>
     <div class="bar" aria-hidden="true"><i id="progressBar"></i></div>
     <button class="bigbtn" id="startBtn" type="button" aria-label="開始聽寫訪談，按下後會先聽到說明，再開始第一題">開始聽寫訪談</button>
@@ -204,13 +216,21 @@ footer p{margin:0}
     <p>你不說話也沒關係，這一頁會安靜等你，絕對不會自己跳到下一題。</p>
   </section>
 
-  <section class="card section" aria-label="給 ChatGPT 的訪談指令">
-    <h2>ChatGPT 訪談指令（完整版）</h2>
-    <p>主力方式就是上面的 ChatGPT 語音訪談。下面是完整版指令全文，可以一鍵複製，貼到 ChatGPT 再開語音對話；或直接點按鈕，指令會先填好。</p>
+  <section class="card section" aria-label="AI 訪談指令">
+    <h2>AI 訪談指令（通用版，貼給任何 AI 都能跑）</h2>
+    <p>完整版一次做完四頁；免費額度有限時，建議用分頁版，一次做一頁，每頁做完存接力摘要。指令貼給 ChatGPT、Gemini、Grok、Claude、Antigravity 都能執行。</p>
     <a class="btn primary" id="chatgptLink2" href="https://chatgpt.com/" target="_blank" rel="noopener" aria-label="用 ChatGPT 語音開始訪談，點開後指令會先填好，再按語音模式說開始" style="width:100%;min-height:88px;font-size:27px;margin-bottom:12px">用 ChatGPT 語音開始訪談</a>
     <p>點開後指令會先填在輸入框裡，再按 ChatGPT 的<b>語音模式</b>，說「開始」就可以對話了。下面的一鍵複製是完整版指令，內容更詳細。</p>
-    <button class="btn primary" id="copyPromptBtn" type="button" style="width:100%">一鍵複製 ChatGPT 訪談指令</button>
-    <pre class="prompttext" id="chatgptPrompt" tabindex="0" aria-label="給 ChatGPT 的訪談指令全文"></pre>
+    <button class="btn primary" id="copyPromptBtn" type="button" style="width:100%">一鍵複製完整版指令</button>
+    <h2 style="margin-top:28px">分頁指令（免費額度一次做一頁）</h2>
+    <p>每一份都含角色、規則、該頁題目、總結格式和接力摘要。做完一頁，把 AI 給的接力摘要存好，下次換任何 AI，貼上接力摘要加下一頁指令就能接續。</p>
+    <div class="btnrow">
+      <button class="btn" id="copyPage1Btn" type="button" aria-label="複製第一頁會員資料表訪談指令">複製第一頁指令</button>
+      <button class="btn" id="copyPage2Btn" type="button" aria-label="複製第二頁 GAINS 訪談指令">複製第二頁指令</button>
+      <button class="btn" id="copyPage3Btn" type="button" aria-label="複製第三頁業務人脈與客戶訪談指令">複製第三頁指令</button>
+      <button class="btn" id="copyPage4Btn" type="button" aria-label="複製第四頁 Dance Card 訪談指令">複製第四頁指令</button>
+    </div>
+    <pre class="prompttext" id="chatgptPrompt" tabindex="0" aria-label="AI 訪談指令完整版全文"></pre>
   </section>
 
   <section class="card section" aria-label="重新開始">
@@ -755,7 +775,7 @@ speak(okMsg);
 
 function buildChatGptPrompt(){
 var lines = [];
-lines.push("請你扮演一位溫柔、真人記者般的 AI 訪談者，透過語音對話，陪視障夥伴許哲誠完成 BNI 一對一表格。哲誠從小看不見，只能用口語回答，請你全程用說話引導，不要叫他看畫面、不要叫他打字。");
+lines.push("請你扮演一位溫柔、真人記者般的 AI 訪談者，透過語音對話，陪視障夥伴許哲誠完成 BNI 一對一表格。哲誠從小看不見，只能用口語回答，請你全程用說話引導，不要叫他看畫面、不要叫他打字。這份指令是模型通用版，貼給任何有語音對話的 AI 都能執行。");
 lines.push("");
 lines.push("《訪談規則，一定要遵守》");
 lines.push("1. 語氣溫柔、人性化，像朋友聊天。開場先明說：我們慢慢來，不會催你，想多久都可以。");
@@ -774,6 +794,7 @@ lines.push("7. 全部問完後，輸出與 BNI 表格相同格式的完整表格
   lines.push("14. 最近10位客戶：只列已完成服務、感受最好的，逐位追問來源、邀請原因、實際服務內容、如何找到更多類似客戶。引薦分四種聊：好的、不好的、理想的、夢幻的。");
   lines.push("15. 業務人脈圈啟發清單（僅供啟發、不是預設答案）：賣鋼琴琴譜譜架、調音師、中古鋼琴維修、音樂教室與教育、表演活動企劃、婚禮與企業活動策劃、音響燈光舞台、經紀人、劇場與展演場館、交通接送。價值句：哪些行業跟他有共同客人又不競爭，而且合作是有錢賺的。");
   lines.push("16. 結尾提醒：這是第一版，完成後先傳給要一對一的夥伴看、讓他先做功課，聊完覺得要改再修。");
+  lines.push("17. 接力摘要（重要）：每完成一頁，或額度／對話快結束時，你必須輸出一段可複製的接力摘要，格式固定：『接力摘要｜已完成：第X頁；答案重點：逐欄列出；下一頁從：第Y頁第一題開始』。哲誠換另一個 AI 時，貼上接力摘要加下一頁指令，就能接著做，不怕額度中斷。");
 lines.push("");
 lines.push("《預設資料，先唸給他核對》");
 lines.push("發言人：許哲誠；類別：即興療癒演出（這次代表專業就這一個，其他身分放經歷聊、不當主軸）；職業：即興鋼琴演奏家。公司名稱暫時寫「可愛小男孩工作室」，請他確認或調整，他想改就照他的。已知背景可帶入確認：三歲玩舅公送的電子琴、六歲拜薛雅惠老師、十一歲拜范德騰老師。");
@@ -795,10 +816,45 @@ return lines.join("\n");
 /* 初始化 */
 load();
 $("chatgptPrompt").textContent = buildChatGptPrompt();
-var CHATGPT_COMPACT = "請扮演溫柔記者，用語音陪視障許哲誠完成BNI一對一表格，他只能口頭回答。這表是讓夥伴最短時間信任他的證照，不是考試，今天做第一版可再修；找安靜地方，分四站可分次、順序不跳。一次一問、先講定義例子、明說不催；只有他說「下一題」才進下一題；再說一次/讓我想一下/我想補充/剛才說錯了/上一題/跳過/休息一下/總結這一頁照做；簡短就追問一個例子；每題追問「還有嗎？越多越好」，每欄都是連結點；每站完唸摘要確認才進下一站；不可編造公司名地址客戶名。預設：許哲誠、即興療癒演出（代表專業只這一個）、即興鋼琴演奏家、公司暫名可愛小男孩工作室請確認；三歲電子琴、六歲拜薛雅惠、十一歲拜范德騰。第一站：基本資料、公司名、工作室地址、住家區域、行業經驗、工作清單全列、配偶、小孩（幾個男女幾歲學校）、寵物（沒有也是答案）、業餘愛好、感興趣活動、住過地方全清單、強烈願望、成功關鍵、沒人知道的秘密。第二站GAINS：G目標（想達到的目的、滿足自己與重要他人的要求，近中長期）、A成就、I興趣、N人脈、S技巧，多個具體例子。第三站：人脈圈（共同客人不競爭、合作有錢賺；啟發：鋼琴琴譜、調音師、音樂教室、活動企劃、音響燈光、經紀人、場館、接送）、前三名、好/不好/理想/夢幻引薦、最近10位客戶（只列已服務感受最好的，問來源、邀請原因、實際服務、如何找更多）。第四站Dance：1產品服務2與對手不同3目標客群4未入會人脈圈5聽到什麼話想到他6開場白7辨識要與不要8防呆別介紹9誤解如何回答。最後完整性檢查（漏題、明確度、需確認、引薦線索），成果分本人確認/AI整理/還沒確認，輸出表格前先唸給他確認。先打招呼再問第一題。";
-var chatgptUrl = "https://chatgpt.com/?q=" + encodeURIComponent(CHATGPT_COMPACT);
-$("chatgptLink").href = chatgptUrl;
-$("chatgptLink2").href = chatgptUrl;
+var CHATGPT_COMPACT = "請扮演溫柔記者，用語音陪視障許哲誠完成BNI一對一表格，他只能口頭回答。這表是讓夥伴最短時間信任他的證照，不是考試，今天做第一版可再修；分四站可分次、順序不跳。一次一問、先講定義例子、明說不催；只有他說「下一題」才進下一題；再說一次/讓我想一下/我想補充/剛才說錯了/上一題/跳過/休息一下/總結這一頁照做；簡短就追問一個例子；每題追問「還有嗎？越多越好」，每欄都是連結點；每站完唸摘要確認才進下一站；不可編造公司名地址客戶名。預設：許哲誠、即興療癒演出（代表專業只這一個）、即興鋼琴演奏家、公司暫名可愛小男孩工作室請確認。第一站：基本資料、公司名、工作室地址、住家區域、行業經驗、工作清單全列、配偶、小孩、寵物、業餘愛好、感興趣活動、住過地方全清單、強烈願望、成功關鍵、沒人知道的秘密。第二站GAINS：G目標（想達到的目的、滿足自己與重要他人的要求，近中長期）、A成就、I興趣、N人脈、S技巧，多個具體例子。第三站：人脈圈（共同客人不競爭、合作有錢賺；啟發：鋼琴琴譜、調音師、音樂教室、活動企劃、音響燈光、經紀人、場館、接送）、前三名、好/不好/理想/夢幻引薦、最近10位客戶（只列已服務感受最好的，問來源、邀請原因、實際服務、如何找更多）。第四站Dance：1產品服務2與對手不同3目標客群4未入會人脈圈5聽到什麼話想到他6開場白7辨識要與不要8防呆別介紹9誤解如何回答。最後完整性檢查（漏題、明確度、需確認、引薦線索），成果分本人確認/AI整理/還沒確認，輸出表格前先唸給他確認。每站完或快結束輸出可複製接力摘要（已完成、答案重點、下一站起點）換AI接續。先打招呼再問第一題。";
+function buildPagePrompt(page){
+var lines = [];
+lines.push("請你扮演溫柔的真人記者，用語音陪視障夥伴許哲誠完成 BNI 一對一表格的" + PAGE_NAMES[page] + "。他只能口頭回答，不要叫他看畫面或打字。這份指令貼給任何有語音對話的 AI 都能執行。");
+lines.push("定位：這張表不是考試，是讓夥伴用最短時間認識他、信任他的證照；今天做第一版，以後每次一對一都能再修。請他找安靜、只有自己的地方慢慢講。");
+lines.push("規則：一次一問、先講定義或例子再問、明說慢慢來不催；只有他說「下一題」才進下一題，絕不自己跳題；再說一次/讓我想一下（安靜等）/我想補充/剛才說錯了（清空重答）/上一題/跳過/休息一下/總結這一頁，照做；回答簡短時溫柔追問一個具體例子，不跳題；每題追問「還有嗎？想到幾個講幾個，越多越好」，每一欄都是連結點，答案越具體、越多、越可驗證越好；不可編造公司名、地址、客戶名。");
+lines.push("預設：發言人許哲誠、類別即興療癒演出（代表專業只這一個，其他身分放經歷）、職業即興鋼琴演奏家、公司暫名可愛小男孩工作室請確認；三歲電子琴、六歲拜薛雅惠、十一歲拜范德騰。");
+lines.push("這一頁的題目：");
+pageQuestions(page).forEach(function(x, n){
+lines.push((n+1) + ". 欄位「" + x.q.field + "」：" + x.q.prompt);
+});
+lines.push("這一頁問完，先口頭摘要連結點清單請他本人確認，再輸出文字總結，格式：『" + PAGE_NAMES[page] + "』逐欄「欄位名：內容」，沒回答寫（未填寫），成果分本人親口確認/AI整理/還沒確認三種標明。");
+lines.push("最後必須輸出可複製的接力摘要，格式：『接力摘要｜已完成：" + PAGE_NAMES[page] + "；答案重點：逐欄列出；下一頁從：下一頁第一題開始』。額度或對話快結束時也要先給接力摘要，換另一個 AI 貼上就能接續。");
+lines.push("現在先溫柔打招呼、說明規則，再問第一題。如果哲誠貼了接力摘要，先唸出已完成進度，再從下一題接著問。");
+return lines.join("\n");
+}
+function silentCopy(text){
+if(navigator.clipboard && navigator.clipboard.writeText){
+navigator.clipboard.writeText(text).catch(function(){});
+}
+}
+var encodedCompact = encodeURIComponent(CHATGPT_COMPACT);
+$("chatgptLink").href = "https://chatgpt.com/?q=" + encodedCompact;
+$("chatgptLink2").href = "https://chatgpt.com/?q=" + encodedCompact;
+$("grokLink").href = "https://grok.com/?q=" + encodedCompact;
+$("claudeLink").href = "https://claude.ai/new?q=" + encodedCompact;
+["chatgptLink","chatgptLink2","grokLink","claudeLink"].forEach(function(id){
+$(id).addEventListener("click", function(){ silentCopy($("chatgptPrompt").textContent); });
+});
+$("geminiBtn").addEventListener("click", function(){
+silentCopy($("chatgptPrompt").textContent);
+speak("指令已經複製好了。打開 Gemini 後貼上，再開 Gemini Live 語音，說開始就可以。");
+window.open("https://gemini.google.com/app", "_blank", "noopener");
+});
+[1,2,3,4].forEach(function(page){
+$("copyPage" + page + "Btn").addEventListener("click", function(){
+copyText(buildPagePrompt(page), "第 " + page + " 頁指令已經複製好了，貼給任何 AI 再開語音對話就可以。");
+});
+});
 if(!SR) showNoRecog();
 if(resumed){
 $("startBtn").textContent = "繼續聽寫訪談";
