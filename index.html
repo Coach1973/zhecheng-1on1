@@ -110,10 +110,10 @@ footer p{margin:0}
     <div class="steps" aria-label="開始前檢查清單">
       <b>開始前檢查清單：</b>耳機或喇叭、麥克風、一個安靜舒服、只有自己一個人的地方。順序不要跳，先做第一站建立信任，再一站一站往下走。
     </div>
-    <h2 class="qtitle">主力方式：AI 語音訪談</h2>
-    <p class="qprompt">指令是模型通用版，<b>ChatGPT、Gemini、Grok、Claude</b> 哪個有額度就用哪個，貼上都能跑。三步就好：<b>1. 點下面任一大按鈕</b>（指令會先填好，也會同時複製起來當保險）→ <b>2. 在那個 AI 按語音模式</b> → <b>3. 說「開始」</b>，就可以像聊天一樣一問一答。如果打開是空的，把剛複製的指令貼上就好。</p>
-    <a class="modelbtn" id="chatgptLink" href="https://chatgpt.com/" target="_blank" rel="noopener" aria-label="用 ChatGPT 語音開始訪談，點開後指令會先填好，再按語音模式說開始">用 ChatGPT 語音訪談</a>
-    <p class="stepnote">點開 → 按語音模式 → 說「開始」</p>
+    <h2 class="qtitle">主力方式：ChatGPT 一問一答（推薦）</h2>
+    <p class="qprompt"><b>推薦用 ChatGPT：免費版就可以，一問一答。</b>大樹教練親自實測過，免費版單純一問一答不限流量，跑訪談指令不怎麼花額度。哲誠的手機會把畫面文字唸出來，所以用文字一問一答就通，想用語音模式再開也可以。三步就好：<b>1. 點下面第一顆大按鈕</b>（指令會先填好，也會同時複製起來當保險）→ <b>2. 送出指令</b> → <b>3. 說或打「開始」</b>，就可以一問一答，講完說「下一題」。如果打開是空的，把剛複製的指令貼上就好。Gemini、Grok、Claude 按鈕保留當備援。</p>
+    <a class="modelbtn" id="chatgptLink" href="https://chatgpt.com/" target="_blank" rel="noopener" aria-label="推薦，用 ChatGPT 開始訪談，免費版就可以一問一答，點開後指令會先填好，送出後說開始">推薦：用 ChatGPT 訪談（免費版就可以）</a>
+    <p class="stepnote">點開 → 送出指令 → 說或打「開始」，一問一答</p>
     <button class="modelbtn" id="geminiBtn" type="button" aria-label="用 Gemini 語音訪談，按下會先複製指令，再打開 Gemini，貼上後開 Gemini Live 語音">用 Gemini 語音訪談</button>
     <p class="stepnote">按下先複製指令 → 開 Gemini 貼上 → 開 Gemini Live 語音（手機 App、免費版可用）</p>
     <a class="modelbtn" id="grokLink" href="https://grok.com/" target="_blank" rel="noopener" aria-label="用 Grok 語音開始訪談，點開後指令會先填好，再按語音模式說開始">用 Grok 語音訪談</a>
@@ -122,12 +122,12 @@ footer p{margin:0}
     <p class="stepnote">點開 → 按語音模式 → 說「開始」</p>
     <p class="sub">老實說：這一頁不能直接控制任何 AI 的麥克風，需要哲誠自己按一次語音模式。第一次使用，最好有協助者在旁邊陪一次，之後就熟了。需要哲誠自己的帳號。</p>
     <div class="steps" aria-label="額度建議">
-      <b>給協助者的額度建議：</b>免費版 ChatGPT 語音額度有限，而且不公布分鐘數，可能聊到一半就停。Gemini Live 免費、額度每 5 小時刷新，適合分頁做。建議一次做一頁（用下方分頁指令），每頁做完，請 AI 輸出「接力摘要」存起來；額度中斷換另一個 AI 時，貼上接力摘要加下一頁指令，就能接著做。
+      <b>給協助者的建議：</b>教練實測，ChatGPT 免費版單純一問一答不限流量，真正花額度的是設計流程，跑訪談指令不怎麼花額度。所以主力用 ChatGPT 文字一問一答就好，哲誠的手機會把文字唸出來；語音模式想用再開。也可以一次做一頁（用下方分頁指令），每頁做完請 AI 輸出「接力摘要」存起來，換任何 AI 貼上就能接著做。
     </div>
-    <button class="btn" id="copyPromptBtnTop" type="button" style="width:100%;margin-top:14px">一鍵複製完整訪談指令（通用版）</button>
+    <button class="btn" id="copyPromptBtnTop" type="button" aria-label="一鍵複製完整訪談指令，通用版" style="width:100%;margin-top:14px">一鍵複製完整訪談指令（通用版）</button>
     <h2 class="qtitle" style="margin-top:34px">保證路徑：這一頁聽寫訪談</h2>
     <p class="qprompt">完全不用 AI 額度、不用帳號的保證路徑：AI 額度用完，也能在這一頁完成整份表格。這一頁唸題目，你用 iPhone 鍵盤麥克風聽寫回答，答案自動存在這台裝置、自動整理成表格，最後可以直接傳給大樹教練。</p>
-    <p class="progress" id="progressText">一共四頁、約 36 題</p>
+    <p class="progress" id="progressText" aria-live="polite">一共四頁、約 36 題</p>
     <div class="bar" aria-hidden="true"><i id="progressBar"></i></div>
     <button class="bigbtn" id="startBtn" type="button" aria-label="開始聽寫訪談，按下後會先聽到說明，再開始第一題">開始聽寫訪談</button>
     <p class="sub" style="text-align:center" id="startHint">按下按鈕後，會先唸操作說明和第一題。每一題唸完會嗶一聲，再點答案框、用鍵盤麥克風慢慢講。</p>
@@ -137,9 +137,9 @@ footer p{margin:0}
 
   <div class="card hidden" id="interviewCard">
     <p class="status" id="statusText" aria-live="polite">準備中…</p>
-    <p class="qmeta" id="qMeta"></p>
-    <h2 class="qtitle" id="qTitle" tabindex="-1"></h2>
-    <p class="qprompt" id="qPrompt"></p>
+    <p class="qmeta" id="qMeta" aria-live="polite"></p>
+    <h2 class="qtitle" id="qTitle" tabindex="-1" aria-live="polite"></h2>
+    <p class="qprompt" id="qPrompt" aria-live="polite"></p>
     <label class="anslabel" for="answerBox">你的回答（說的話會出現在這裡，也可以直接打字或用鍵盤麥克風聽寫修改）</label>
     <textarea class="answer" id="answerBox" rows="5" aria-describedby="interimText"></textarea>
     <p class="interim" id="interimText"></p>
@@ -150,22 +150,36 @@ footer p{margin:0}
       <button class="btn primary" id="nextBtn" type="button" aria-label="下一題，這一題講完了，進到下一題">下一題</button>
     </div>
     <div class="btnrow">
-      <button class="btn" id="summaryBtn" type="button">總結這一頁</button>
-      <button class="btn" id="deleteBtn" type="button">刪掉剛才那句</button>
-      <button class="btn" id="listenBtn" type="button">先停一下聆聽</button>
-      <button class="btn" id="restBtn" type="button">先休息，存檔</button>
+      <button class="btn" id="summaryBtn" type="button" aria-label="總結這一頁，唸出這一頁目前的回答">總結這一頁</button>
+      <button class="btn" id="deleteBtn" type="button" aria-label="刪掉剛才那句">刪掉剛才那句</button>
+      <button class="btn" id="listenBtn" type="button" aria-label="先停一下聆聽，或重新開始聆聽">先停一下聆聽</button>
+      <button class="btn" id="restBtn" type="button" aria-label="先休息，答案存檔，下次繼續">先休息，存檔</button>
+    </div>
+    <button class="bigbtn" id="faqBtn" type="button" aria-label="我有問題，按下後講出你的問題，常見問題會馬上回答" style="margin-top:14px">我有問題</button>
+  </div>
+
+  <div class="card hidden" id="faqCard">
+    <p class="status" id="faqStatus" aria-live="polite">你問，我聽著</p>
+    <h2 class="qtitle" tabindex="-1" id="faqTitle">我有問題</h2>
+    <p class="qprompt" aria-live="polite">慢慢講你的問題，講完說「我問完了」，或按「送出問題」大按鈕。常見的問題我會馬上用文字和聲音回答；答不出來的會先記下來，隨表格一起傳給大樹教練。</p>
+    <label class="anslabel" for="faqBox">你的問題（說的話會出現在這裡，也可以打字或用鍵盤麥克風聽寫）</label>
+    <textarea class="answer" id="faqBox" rows="3" aria-label="你的問題輸入框"></textarea>
+    <p class="qprompt" id="faqAnswer" aria-live="polite"></p>
+    <div class="btnrow big">
+      <button class="btn primary" id="faqSubmitBtn" type="button" aria-label="送出問題，講完按這裡">送出問題</button>
+      <button class="btn" id="faqBackBtn" type="button" aria-label="回到訪談，接著剛才那一題">回到訪談</button>
     </div>
   </div>
 
   <div class="card hidden" id="pageSummaryCard">
     <p class="status" aria-live="polite">這一頁問完了</p>
     <h2 class="qtitle" id="pageSummaryTitle"></h2>
-    <ul class="summarylist" id="pageSummaryList"></ul>
+    <ul class="summarylist" id="pageSummaryList" aria-live="polite"></ul>
     <p class="qprompt">聽完如果想改哪一題，按「回去修改這一頁」；都沒問題，就說「下一頁」，或按下面的按鈕。</p>
     <div class="btnrow">
-      <button class="btn" id="backEditBtn" type="button">回去修改這一頁</button>
-      <button class="btn" id="readSummaryBtn" type="button">再唸一次總結</button>
-      <button class="btn primary" id="nextPageBtn" type="button">下一頁</button>
+      <button class="btn" id="backEditBtn" type="button" aria-label="回去修改這一頁的答案">回去修改這一頁</button>
+      <button class="btn" id="readSummaryBtn" type="button" aria-label="再唸一次這一頁總結">再唸一次總結</button>
+      <button class="btn primary" id="nextPageBtn" type="button" aria-label="下一頁，進到下一站">下一頁</button>
     </div>
   </div>
 
@@ -173,12 +187,12 @@ footer p{margin:0}
     <p class="status" aria-live="polite">全部完成了，謝謝哲誠</p>
     <h2 class="qtitle">你的完整一對一表格</h2>
     <p class="qprompt">下面就是整理好的四頁表格，這是第一版。你可以先聽一遍，沒問題再傳給大樹教練；也可以複製或下載留著。之後要跟夥伴一對一之前，先把表格傳給對方看，讓他先做功課；聊完覺得哪裡要改，我們再修，越修越精準。</p>
-    <pre class="tabletext" id="finalTable" tabindex="0" aria-label="完整一對一表格全文"></pre>
+    <pre class="tabletext" id="finalTable" tabindex="0" aria-live="polite" aria-label="完整一對一表格全文"></pre>
     <div class="btnrow">
-      <button class="btn" id="readTableBtn" type="button">唸給我聽</button>
-      <button class="btn" id="copyTableBtn" type="button">一鍵複製表格</button>
-      <button class="btn" id="downloadBtn" type="button">下載文字檔</button>
-      <button class="btn" id="backToEditBtn" type="button">回去修改</button>
+      <button class="btn" id="readTableBtn" type="button" aria-label="唸給我聽，唸出完整表格">唸給我聽</button>
+      <button class="btn" id="copyTableBtn" type="button" aria-label="一鍵複製完整表格">一鍵複製表格</button>
+      <button class="btn" id="downloadBtn" type="button" aria-label="下載表格文字檔">下載文字檔</button>
+      <button class="btn" id="backToEditBtn" type="button" aria-label="回去修改第四頁">回去修改</button>
     </div>
     <form data-works-form="zhecheng-1on1" id="sendForm">
       <div class="field">
@@ -212,17 +226,18 @@ footer p{margin:0}
       <li>說 <b>「我想補充」</b>：繼續補充這一題，講完再說「下一題」。</li>
       <li>說 <b>「剛才說錯了」</b>：清空這一題，重新回答。</li>
       <li>說 <b>「再說一次」</b>：跟「重複一次」一樣，再唸一次題目。</li>
+      <li>說 <b>「我有問題」</b>：隨時提問，常見問題馬上回答，答不出來的會記下來傳給教練。</li>
     </ul>
     <p>你不說話也沒關係，這一頁會安靜等你，絕對不會自己跳到下一題。</p>
   </section>
 
   <section class="card section" aria-label="AI 訪談指令">
     <h2>AI 訪談指令（通用版，貼給任何 AI 都能跑）</h2>
-    <p>完整版一次做完四頁；免費額度有限時，建議用分頁版，一次做一頁，每頁做完存接力摘要。指令貼給 ChatGPT、Gemini、Grok、Claude、Antigravity 都能執行。</p>
-    <a class="btn primary" id="chatgptLink2" href="https://chatgpt.com/" target="_blank" rel="noopener" aria-label="用 ChatGPT 語音開始訪談，點開後指令會先填好，再按語音模式說開始" style="width:100%;min-height:88px;font-size:27px;margin-bottom:12px">用 ChatGPT 語音開始訪談</a>
-    <p>點開後指令會先填在輸入框裡，再按 ChatGPT 的<b>語音模式</b>，說「開始」就可以對話了。下面的一鍵複製是完整版指令，內容更詳細。</p>
-    <button class="btn primary" id="copyPromptBtn" type="button" style="width:100%">一鍵複製完整版指令</button>
-    <h2 style="margin-top:28px">分頁指令（免費額度一次做一頁）</h2>
+    <p>完整版一次做完四頁，也可以一次做一頁、用分頁版。指令貼給 ChatGPT、Gemini、Grok、Claude、Antigravity 都能執行；推薦 ChatGPT 免費版文字一問一答，哲誠手機會唸文字。</p>
+    <a class="btn primary" id="chatgptLink2" href="https://chatgpt.com/" target="_blank" rel="noopener" aria-label="推薦，用 ChatGPT 開始訪談，免費版就可以一問一答，點開後指令會先填好" style="width:100%;min-height:88px;font-size:27px;margin-bottom:12px">推薦：用 ChatGPT 開始訪談（免費版就可以）</a>
+    <p>點開後指令會先填在輸入框裡，送出後說或打「開始」，就可以文字一問一答，手機會唸給哲誠聽；想用語音模式再開也可以。下面的一鍵複製是完整版指令，內容更詳細。</p>
+    <button class="btn primary" id="copyPromptBtn" type="button" aria-label="一鍵複製完整版訪談指令" style="width:100%">一鍵複製完整版指令</button>
+    <h2 style="margin-top:28px">分頁指令（一次做一頁）</h2>
     <p>每一份都含角色、規則、該頁題目、總結格式和接力摘要。做完一頁，把 AI 給的接力摘要存好，下次換任何 AI，貼上接力摘要加下一頁指令就能接續。</p>
     <div class="btnrow">
       <button class="btn" id="copyPage1Btn" type="button" aria-label="複製第一頁會員資料表訪談指令">複製第一頁指令</button>
@@ -236,7 +251,7 @@ footer p{margin:0}
   <section class="card section" aria-label="重新開始">
     <h2>想全部重來？</h2>
     <p>如果想把這台裝置裡存的答案全部清掉、從第一題重新開始，按下面按鈕。按之前會再問一次，不會不小心清掉。</p>
-    <button class="btn" id="resetBtn" type="button" style="width:100%">清除存檔，重新開始</button>
+    <button class="btn" id="resetBtn" type="button" aria-label="清除存檔，全部重新開始" style="width:100%">清除存檔，重新開始</button>
   </section>
 </div>
 
@@ -341,11 +356,12 @@ var LS_KEY = "zhecheng1on1_v1";
 var answers = QUESTIONS.map(function(q){ return q.preset || ""; });
 var idx = 0, state = "idle", summaryPage = 1, wantListen = false, resumed = false;
 var recog = null, speaking = false, lastBuiltTable = "", sendConfirmed = false;
+var faqQuestions = [], faqReturnState = "asking";
 var SR = window.SpeechRecognition || window.webkitSpeechRecognition || null;
 var $ = function(id){ return document.getElementById(id); };
 
 function save(){
-  try{ localStorage.setItem(LS_KEY, JSON.stringify({answers:answers, idx:idx})); }catch(e){}
+  try{ localStorage.setItem(LS_KEY, JSON.stringify({answers:answers, idx:idx, faqQuestions:faqQuestions})); }catch(e){}
 }
 function load(){
   try{
@@ -355,6 +371,7 @@ function load(){
     if(data && Array.isArray(data.answers)){
       data.answers.forEach(function(a,i){ if(i<answers.length && typeof a==="string") answers[i]=a; });
       if(typeof data.idx==="number" && data.idx>=0 && data.idx<TOTAL) idx = data.idx;
+      if(Array.isArray(data.faqQuestions)) faqQuestions = data.faqQuestions.filter(function(x){ return typeof x==="string"; });
       var has = answers.some(function(a,i){ return a && a !== (QUESTIONS[i].preset||""); });
       if(idx>0 || has) resumed = true;
     }
@@ -363,6 +380,7 @@ function load(){
 
 /* 口令解析：回傳 {command, cleanText}，口令字會從答案中剔除 */
 var COMMANDS = [
+  {cmd:"faq", pats:["我有問題","我想問問題","我有個問題"]},
   {cmd:"nextClient", pats:["下一個客戶","下一位客戶"]},
   {cmd:"summary",    pats:["總結這一頁","總結一下這一頁","總結這頁"]},
   {cmd:"deleteLast", pats:["刪掉剛才那句","刪除剛才那句","刪掉上一句"]},
@@ -416,7 +434,7 @@ function setStatus(text, listening){
 }
 
 function speak(text, after){
-  stopRecog();
+  stopRecog(); stopAudio();
   if(!("speechSynthesis" in window)){
     setStatus("這一台裝置不能唸出聲音，請看畫面上的題目，用說話或打字回答。");
     if(after) after();
@@ -436,6 +454,58 @@ function speak(text, after){
   u.onend = finish; u.onerror = finish;
   try{ window.speechSynthesis.speak(u); }catch(e){ finish(); return; }
   setTimeout(finish, Math.max(5000, text.length * 420));
+}
+
+/* 預錄自然語音（Muse 自己的聲音）：固定語句播音檔，動態內容用瀏覽器語音備援。
+   音檔放在同站的音檔專區；本機測試時用相對路徑 audio/。 */
+var AUDIO_BASE = (location.hostname === "event.bymyway.com")
+  ? "https://event.bymyway.com/curated/zhecheng-1on1-audio/audio/" : "audio/";
+var currentAudio = null;
+function stopAudio(){
+  if(currentAudio){ try{ currentAudio.pause(); }catch(e){} currentAudio = null; }
+}
+function qClipId(i){ return "q" + ("0" + (i + 1)).slice(-2); }
+function preloadClip(id){
+  try{ var a = new Audio(AUDIO_BASE + id + ".mp3"); a.preload = "auto"; }catch(e){}
+}
+function playClip(id, fallbackText, after){
+  stopRecog(); stopAudio();
+  if("speechSynthesis" in window) window.speechSynthesis.cancel();
+  speaking = true;
+  setStatus("我正在唸題目，唸完會嗶一聲…");
+  var done = false;
+  function finish(){ if(done) return; done = true; speaking = false; currentAudio = null; if(after) after(); }
+  function fallback(){ if(done) return; done = true; speaking = false; currentAudio = null; speak(fallbackText, after); }
+  var a;
+  try{ a = new Audio(AUDIO_BASE + id + ".mp3"); }catch(e){ fallback(); return; }
+  currentAudio = a;
+  a.preload = "auto";
+  a.onended = finish;
+  a.onerror = fallback;
+  var pr = a.play();
+  if(pr && pr.catch) pr.catch(fallback);
+  setTimeout(function(){ if(!done && a.paused && a.currentTime === 0) fallback(); }, 6000);
+}
+function speakSeq(parts, after){
+  if(!parts.length){ if(after) after(); return; }
+  var first = parts[0], rest = parts.slice(1);
+  var next = function(){ speakSeq(rest, after); };
+  if(first.clip) playClip(first.clip, first.text, next);
+  else speak(first.text, next);
+}
+function speakFixed(id, text, after){ playClip(id, text, after); }
+function summaryLinesText(page){
+  return pageQuestions(page).map(function(x){
+    var a = (answers[x.i] || "").trim();
+    return x.q.field + "：" + (a || "（這一題先跳過）");
+  }).join("。") + "。";
+}
+function speakSummary(page, tailClip, tailText, after){
+  speakSeq([
+    {clip:"summaryhead" + page, text:PAGE_NAMES[page] + "。哲誠，這一頁你給了夥伴很多可以認識你的連結點，我唸一次："},
+    {text:summaryLinesText(page)},
+    {clip:tailClip, text:tailText}
+  ], after);
 }
 
 function stopRecog(){
@@ -480,7 +550,7 @@ function startListening(){
       }
     };
     recog.onend = function(){
-      if(wantListen && !speaking && (state === "asking" || state === "summary")){
+      if(wantListen && !speaking && (state === "asking" || state === "summary" || state === "faq")){
         setTimeout(function(){
           if(wantListen && !speaking){ try{ recog.start(); }catch(e){} }
         }, 350);
@@ -520,10 +590,15 @@ function renderQuestion(){
   save();
 }
 
-function askCurrent(prefix){
+function askCurrent(prefix, prefixClip){
   state = "asking";
   renderQuestion();
-  speak((prefix || "") + QUESTIONS[idx].prompt, startListening);
+  if(idx + 1 < TOTAL) preloadClip(qClipId(idx + 1));
+  var parts = [];
+  if(prefixClip) parts.push({clip:prefixClip, text:prefix || ""});
+  else if(prefix) parts.push({text:prefix});
+  parts.push({clip:qClipId(idx), text:QUESTIONS[idx].prompt});
+  speakSeq(parts, startListening);
 }
 
 function appendAnswer(text){
@@ -547,13 +622,13 @@ function appendAnswer(text){
 
 function deleteLastSentence(){
   var cur = ($("answerBox").value || "").trim();
-  if(!cur){ speak("這一題目前沒有內容可以刪。我們繼續，你慢慢講。", startListening); return; }
+  if(!cur){ speakFixed("deleteempty", "這一題目前沒有內容可以刪。我們繼續，你慢慢講。", startListening); return; }
   var parts = cur.split(/(?<=[。！？；\n])/).filter(function(s){ return s.trim(); });
   if(parts.length <= 1) answers[idx] = "";
   else answers[idx] = parts.slice(0, -1).join("").trim();
   $("answerBox").value = answers[idx];
   save();
-  speak("好，剛才那句刪掉了。我們繼續，你慢慢講，講完說「下一題」。", startListening);
+  speakFixed("deletedone", "好，剛才那句刪掉了。我們繼續，你慢慢講，講完說「下一題」。", startListening);
 }
 
 function pageSummaryText(page){
@@ -582,8 +657,7 @@ function showPageSummary(page){
   });
   $("progressBar").style.width = Math.round((pageQuestions(page).slice(-1)[0].i + 1) / TOTAL * 100) + "%";
   $("pageSummaryCard").scrollIntoView({behavior:"smooth", block:"start"});
-  speak(pageSummaryText(page) + "如果想改哪一題，說「回去修改」，或按回去修改的按鈕。都沒問題，就說「下一頁」。",
-    startListening);
+  speakSummary(page, "summarytail", "如果想改哪一題，說「回去修改」，或按回去修改的按鈕。都沒問題，就說「下一頁」。", startListening);
 }
 
 function goNextPage(){
@@ -592,7 +666,7 @@ function goNextPage(){
   idx = next;
   $("pageSummaryCard").classList.add("hidden");
   $("interviewCard").classList.remove("hidden");
-  askCurrent("好，我們進到" + PAGE_NAMES[summaryPage + 1] + "。");
+  askCurrent("好，我們進到" + PAGE_NAMES[summaryPage + 1] + "。", "pagestart" + (summaryPage + 1));
 }
 
 function normalizeConfirm(){
@@ -617,9 +691,9 @@ function goNextQuestion(){
 }
 function goPrevQuestion(){
   answers[idx] = $("answerBox").value; save();
-  if(idx === 0){ speak("這已經是第一題了。我們從這裡開始，你慢慢講。", startListening); return; }
+  if(idx === 0){ speakFixed("firstq", "這已經是第一題了。我們從這裡開始，你慢慢講。", startListening); return; }
   idx--;
-  askCurrent("好，回到上一題。");
+  askCurrent("好，回到上一題。", "prevprefix");
 }
 function restNow(){
   answers[idx] = $("answerBox").value; save();
@@ -627,7 +701,7 @@ function restNow(){
   state = "idle";
   $("startBtn").textContent = "繼續聽寫訪談";
   $("startHint").textContent = "上次到第 " + page + " 頁。按下按鈕，會從上次的進度繼續。";
-  speak("好，我們先休息。答案都存好了，不用擔心。下次打開這一頁，按「繼續聽寫訪談」，就會從第 " + page +
+  speakFixed("rest" + page, "好，我們先休息。答案都存好了，不用擔心。下次打開這一頁，按「繼續聽寫訪談」，就會從第 " + page +
     " 頁繼續。哲誠辛苦了，休息一下。", function(){
       setStatus("已存檔，先休息。下次按「繼續聽寫訪談」從第 " + page + " 頁繼續。");
     });
@@ -644,12 +718,17 @@ function handleFinal(raw){
       idx = pageQuestions(summaryPage)[0].i;
       $("pageSummaryCard").classList.add("hidden");
       $("interviewCard").classList.remove("hidden");
-      askCurrent("好，我們回到這一頁慢慢改。");
+      askCurrent("好，我們回到這一頁慢慢改。", "backedit");
     }
     else if(parsed.command === "summary" || parsed.command === "repeat"){
-      speak(pageSummaryText(summaryPage) + "想修改說「回去修改」，沒問題說「下一頁」。", startListening);
+      speakSummary(summaryPage, "summarytail2", "想修改說「回去修改」，沒問題說「下一頁」。", startListening);
     }
     else if(parsed.command === "rest"){ state = "asking"; restNow(); }
+    return;
+  }
+  if(state === "faq"){
+    if(/回到訪談|繼續訪談/.test(text)){ exitFaq(); return; }
+    submitFaq(text);
     return;
   }
   if(state !== "asking") return;
@@ -662,7 +741,7 @@ var TRAILING_COMMANDS = [
   ["下一個客戶","nextClient"],["總結這一頁","summary"],["刪掉剛才那句","deleteLast"],
   ["剛才說錯了","wrong"],["讓我想一下","think"],["我想補充","addMore"],
   ["跳過這一題","skip"],["下一個問題","next"],["重複一次","repeat"],["再說一次","repeat"],
-  ["上一題","prev"],["下一頁","nextPage"],["下一題","next"],["休息一下","rest"],["先休息","rest"],["跳過","skip"]
+  ["我有問題","faq"],["上一題","prev"],["下一頁","nextPage"],["下一題","next"],["休息一下","rest"],["先休息","rest"],["跳過","skip"]
 ];
 function detectTrailingCommand(text){
   var t = (text || "").replace(/[，。、；：！？\s]+$/,"");
@@ -685,35 +764,98 @@ function executeCommand(command){
     case "prev": goPrevQuestion(); break;
     case "skip":
       answers[idx] = $("answerBox").value; save();
-      speak("好，這一題先跳過，沒關係。", function(){ goNextQuestion(); });
+      speakFixed("skip", "好，這一題先跳過，沒關係。", function(){ goNextQuestion(); });
       break;
-    case "repeat": speak(QUESTIONS[idx].prompt, startListening); break;
+    case "repeat": playClip(qClipId(idx), QUESTIONS[idx].prompt, startListening); break;
     case "summary":
-      speak(pageSummaryText(QUESTIONS[idx].page) + "我們回到這一題，你慢慢講，講完說「下一題」。", startListening);
+      speakSummary(QUESTIONS[idx].page, "summaryback", "我們回到這一題，你慢慢講，講完說「下一題」。", startListening);
       break;
     case "deleteLast": deleteLastSentence(); break;
     case "think":
-      speak("好，你慢慢想，我安靜等你，不催你。想好了繼續講就好，講完再說「下一題」。", startListening);
+      speakFixed("think", "好，你慢慢想，我安靜等你，不催你。想好了繼續講就好，講完再說「下一題」。", startListening);
       break;
     case "addMore":
-      speak("好，你慢慢補充。講完再說「下一題」就好。", startListening);
+      speakFixed("addmore", "好，你慢慢補充。講完再說「下一題」就好。", startListening);
       break;
     case "wrong":
       answers[idx] = ""; $("answerBox").value = ""; save();
-      speak("好，這一題清空了，我們重新來。你慢慢講，講完說「下一題」。", startListening);
+      speakFixed("wrong", "好，這一題清空了，我們重新來。你慢慢講，講完說「下一題」。", startListening);
       break;
     case "rest": restNow(); break;
+    case "faq": enterFaq(); break;
     case "nextClient":
       if(QUESTIONS[idx].clients){
         var cur = ($("answerBox").value || "").trim();
         answers[idx] = cur ? cur + "\n" : cur;
         $("answerBox").value = answers[idx]; save();
-        speak("好，下一位客戶。記得講：誰、什麼類型、最近什麼時候、你為他做了什麼、為什麼感受好。慢慢說，全部說完，再說「下一題」。", startListening);
+        speakFixed("nextclient", "好，下一位客戶。記得講：誰、什麼類型、最近什麼時候、你為他做了什麼、為什麼感受好。慢慢說，全部說完，再說「下一題」。", startListening);
       }else{
-        speak("好，我們繼續這一題，你慢慢講。", startListening);
+        speakFixed("continueq", "好，我們繼續這一題，你慢慢講。", startListening);
       }
       break;
     default: break; /* 沒口令就安靜等，絕不自動跳題 */
+  }
+}
+
+/* 「我有問題」常見問題層：關鍵字比對，命中顯示文字（VoiceOver 唸）＋播預錄音檔；
+   沒命中記下來，隨表格送出。日後加題只改這個陣列。 */
+var FAQ_ITEMS = [
+  {keys:["什麼意思","看不懂","聽不懂","不懂"], clip:"faq01", answer:"沒關係，這一題沒有標準答案。你照自己的經驗和感覺講就好，講多講少都可以。想再聽一次題目，回到訪談後說「重複一次」，我會慢慢再唸一次給你聽。"},
+  {keys:["講多久","多長","幾分鐘","要講多少"], clip:"faq02", answer:"不用講很久，一題講一兩分鐘就很好。想到什麼講什麼，講完說「下一題」就好。真的想多講也沒關係，我不會催你。"},
+  {keys:["跳過"], clip:"faq03", answer:"可以，這一題完全可以跳過。回到訪談後說「跳過這一題」，我們就進下一題，之後想補也可以回來補。"},
+  {keys:["給誰看","誰看得到","隱私","公開","別人看"], clip:"faq04", answer:"你的答案只存在你這台手機裡。最後要不要傳給大樹教練，由你自己按確認才會傳。表格是給一對一的夥伴認識你用的，不會隨便公開。"},
+  {keys:["講錯","說錯","答錯"], clip:"faq05", answer:"講錯完全沒關係。回到訪談後說「剛才說錯了」，這一題就會清空，我們重新講。只想刪最後一句，就說「刪掉剛才那句」。"},
+  {keys:["休息","累了","暫停"], clip:"faq06", answer:"可以休息，隨時都可以。回到訪談後說「先休息」，答案會自動存好。下次打開同一頁，按「繼續聽寫訪談」，就從停下來的地方接著做。"},
+  {keys:["做到哪","第幾題","還剩","進度"], clip:"faq07", answer:"我們一共四頁、三十六題，一頁一頁慢慢來。畫面上的進度文字會唸給你聽，你也會聽到每一題的題目。做到哪一頁都不用趕，分很多次完成也可以。"},
+  {keys:["傳給教練","怎麼傳","送出","傳送"], clip:"faq08", answer:"四頁全部做完，畫面會出現完整表格和「傳給大樹教練」大按鈕。按下後會先跳出確認，你確認了才會真的傳出去，不會不小心送出。"},
+  {keys:["公司名稱","工作室名字","名字還沒","還沒定"], clip:"faq09", answer:"公司名稱還沒定完全沒關係。沒有公司、寫工作室就可以。先用「可愛小男孩工作室」這個暫時的名字，之後想到更好的，隨時可以改，這是第一版。"},
+  {keys:["秘密"], clip:"faq10", answer:"不用，秘密那一題完全不用一定要講。可以跳過，也可以講一個好玩的小本領就好。你不想講的，誰都不會逼你。"},
+  {keys:["講完了","怎麼下一題","下一題怎麼"], clip:"faq11", answer:"這一題講完，你就口頭說「下一題」，等一下下，我就會唸下一題。也可以直接點「下一題」大按鈕。你不說下一題，我就安靜等你。"},
+  {keys:["麥克風","沒聲音","聽不到","怎麼講話","鍵盤"], clip:"faq12", answer:"先點一下大答案框，再點 iPhone 鍵盤上的麥克風，就可以慢慢講，講的話會變成文字。如果聽不到我的聲音，檢查一下手機音量和靜音開關，畫面上的文字也會唸給你聽。"},
+  {keys:["要錢","帳號","額度","收費"], clip:"faq13", answer:"在這一頁訪談不用錢，也不用註冊帳號。你的答案存在自己手機裡，不用任何 AI 額度，慢慢做就好。"},
+  {keys:["改答案","回去改","修改"], clip:"faq14", answer:"可以改。回到訪談後說「上一題」，就能回去改上一題。每一頁做完也會唸總結給你聽，你可以說「回去修改」。這是第一版，之後每次一對一都能再修。"}
+];
+function enterFaq(){
+  faqReturnState = state;
+  answers[idx] = $("answerBox").value; save();
+  state = "faq";
+  $("faqCard").classList.remove("hidden");
+  $("faqBox").value = "";
+  $("faqAnswer").textContent = "";
+  $("faqStatus").textContent = "你問，我聽著";
+  $("faqCard").scrollIntoView({behavior:"smooth", block:"start"});
+  try{ $("faqTitle").focus({preventScroll:true}); }catch(e){}
+  speakFixed("faqintro", "好，你問，我聽著。請慢慢講你的問題，講完說「我問完了」，或按「送出問題」大按鈕。常見的問題我會馬上回答你；我答不出來的，會先記下來，隨表格一起傳給大樹教練。", startListening);
+}
+function exitFaq(){
+  $("faqCard").classList.add("hidden");
+  state = "asking";
+  $("interviewCard").classList.remove("hidden");
+  askCurrent("");
+}
+function submitFaq(raw){
+  var text = (raw || "").replace(/我問完了/g, "").replace(/[，。、；：！？\s]+$/,"").trim();
+  if(!text){
+    $("faqAnswer").textContent = "我還沒聽到問題。你慢慢講，講完說「我問完了」，或按「送出問題」大按鈕。";
+    setStatus("還沒聽到問題，慢慢講就好。");
+    startListening();
+    return;
+  }
+  var hit = null;
+  FAQ_ITEMS.forEach(function(item){
+    if(hit) return;
+    item.keys.forEach(function(k){ if(!hit && text.indexOf(k) >= 0) hit = item; });
+  });
+  if(hit){
+    $("faqAnswer").textContent = hit.answer;
+    $("faqStatus").textContent = "回答如下，聽完按「回到訪談」接著做";
+    speakFixed(hit.clip, hit.answer, startListening);
+  }else{
+    faqQuestions.push(text); save();
+    var msg = "這個問題我先記下來了，會隨表格一起傳給大樹教練。如果你想馬上用真人語音問，可以用這一頁的 Gemini 按鈕，開語音對話慢慢問。想繼續訪談，就按「回到訪談」大按鈕，我們接著剛才那一題。";
+    $("faqAnswer").textContent = msg + "（你問的是：" + text + "）";
+    $("faqStatus").textContent = "問題已記下來，會隨表格傳給大樹教練";
+    speakFixed("faqnohit", msg, startListening);
   }
 }
 </script>
@@ -738,6 +880,11 @@ out.push(x.q.field + "：" + (a || "（未填寫）"));
 }
 });
 });
+if(faqQuestions.length){
+out.push("");
+out.push("《哲誠想問的問題》");
+faqQuestions.forEach(function(qtext,n){ out.push((n+1) + ". " + qtext); });
+}
 out.push("");
   out.push("（這是第一版，之後每次一對一都可以再修。完成後先傳給要一對一的夥伴看，讓他先做功課。）");
 return out.join("\n");
@@ -755,10 +902,10 @@ $("sendMessage").value = lastBuiltTable;
 $("progressText").textContent = "四頁全部完成，共 " + TOTAL + " 題";
 $("progressBar").style.width = "100%";
 $("doneCard").scrollIntoView({behavior:"smooth", block:"start"});
-speak("哲誠，四頁全部完成了，謝謝你慢慢講完。完整表格已經整理好在畫面上。你可以按「唸給我聽」先聽一遍，沒問題再按「傳給大樹教練」，按下後會先跳出確認，確認了才會真的傳出去。");
+speakFixed("done", "哲誠，四頁全部完成了，謝謝你慢慢講完。完整表格已經整理好在畫面上。你可以按「唸給我聽」先聽一遍，沒問題再按「傳給大樹教練」，按下後會先跳出確認，確認了才會真的傳出去。");
 }
 
-function copyText(text, okMsg){
+function copyText(text, okMsg, clipId){
 function fallback(){
 var ta = document.createElement("textarea");
 ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
@@ -770,7 +917,7 @@ if(navigator.clipboard && navigator.clipboard.writeText){
 navigator.clipboard.writeText(text).then(function(){}, fallback);
 }else fallback();
 setStatus(okMsg);
-speak(okMsg);
+if(clipId) speakFixed(clipId, okMsg); else speak(okMsg);
 }
 
 function buildChatGptPrompt(){
@@ -809,6 +956,7 @@ lines.push("");
 lines.push("《最後輸出格式》");
 lines.push("標題「許哲誠・BNI 一對一表格」，依序輸出《第一頁・會員資料表》《第二頁・GAINS 工作表》《第三頁・業務人脈圈與最近10位客戶》《第四頁・Dance Card》，每欄一行「欄位名：內容」，最近10位客戶逐位編號。沒回答的欄位寫「（未填寫）」。輸出前先唸一次給哲誠聽，他確認後再給完整文字。");
 lines.push("");
+lines.push("用文字一問一答也可以，哲誠的手機會把文字唸出來；一次只問一題、等他說下一題。");
 lines.push("現在請你先溫柔地跟哲誠打招呼，說明規則（慢慢來、不催、說「下一題」才進下一題），然後開始第一頁第一題。");
 return lines.join("\n");
 }
@@ -816,7 +964,7 @@ return lines.join("\n");
 /* 初始化 */
 load();
 $("chatgptPrompt").textContent = buildChatGptPrompt();
-var CHATGPT_COMPACT = "請扮演溫柔記者，用語音陪視障許哲誠完成BNI一對一表格，他只能口頭回答。這表是讓夥伴最短時間信任他的證照，不是考試，今天做第一版可再修；分四站可分次、順序不跳。一次一問、先講定義例子、明說不催；只有他說「下一題」才進下一題；再說一次/讓我想一下/我想補充/剛才說錯了/上一題/跳過/休息一下/總結這一頁照做；簡短就追問一個例子；每題追問「還有嗎？越多越好」，每欄都是連結點；每站完唸摘要確認才進下一站；不可編造公司名地址客戶名。預設：許哲誠、即興療癒演出（代表專業只這一個）、即興鋼琴演奏家、公司暫名可愛小男孩工作室請確認。第一站：基本資料、公司名、工作室地址、住家區域、行業經驗、工作清單全列、配偶、小孩、寵物、業餘愛好、感興趣活動、住過地方全清單、強烈願望、成功關鍵、沒人知道的秘密。第二站GAINS：G目標（想達到的目的、滿足自己與重要他人的要求，近中長期）、A成就、I興趣、N人脈、S技巧，多個具體例子。第三站：人脈圈（共同客人不競爭、合作有錢賺；啟發：鋼琴琴譜、調音師、音樂教室、活動企劃、音響燈光、經紀人、場館、接送）、前三名、好/不好/理想/夢幻引薦、最近10位客戶（只列已服務感受最好的，問來源、邀請原因、實際服務、如何找更多）。第四站Dance：1產品服務2與對手不同3目標客群4未入會人脈圈5聽到什麼話想到他6開場白7辨識要與不要8防呆別介紹9誤解如何回答。最後完整性檢查（漏題、明確度、需確認、引薦線索），成果分本人確認/AI整理/還沒確認，輸出表格前先唸給他確認。每站完或快結束輸出可複製接力摘要（已完成、答案重點、下一站起點）換AI接續。先打招呼再問第一題。";
+var CHATGPT_COMPACT = "請扮演溫柔記者，用語音陪視障許哲誠完成BNI一對一表格，他只能口頭回答。這表是讓夥伴最短時間信任他的證照，不是考試，今天做第一版可再修；分四站可分次、順序不跳。一次一問、先講定義例子、明說不催；只有他說「下一題」才進下一題；再說一次/讓我想一下/我想補充/剛才說錯了/上一題/跳過/休息一下/總結這一頁照做；簡短就追問一個例子；每題追問「還有嗎？越多越好」，每欄都是連結點；每站完唸摘要確認才進下一站；不可編造公司名地址客戶名。預設：許哲誠、即興療癒演出（代表專業只這一個）、即興鋼琴演奏家、公司暫名可愛小男孩工作室請確認。第一站：基本資料、公司名、工作室地址、住家區域、行業經驗、工作清單全列、配偶、小孩、寵物、業餘愛好、感興趣活動、住過地方全清單、強烈願望、成功關鍵、沒人知道的秘密。第二站GAINS：G目標（想達到的目的、滿足自己與重要他人的要求，近中長期）、A成就、I興趣、N人脈、S技巧，多個具體例子。第三站：人脈圈（共同客人不競爭、合作有錢賺；啟發：鋼琴琴譜、調音師、音樂教室、活動企劃、音響燈光、經紀人、場館、接送）、前三名、好/不好/理想/夢幻引薦、最近10位客戶（只列已服務感受最好的，問來源、邀請原因、實際服務、如何找更多）。第四站Dance：1產品服務2與對手不同3目標客群4未入會人脈圈5聽到什麼話想到他6開場白7辨識要與不要8防呆別介紹9誤解如何回答。最後完整性檢查（漏題、明確度、需確認、引薦線索），成果分本人確認/AI整理/還沒確認，輸出表格前先唸給他確認。每站完或快結束輸出可複製接力摘要（已完成、答案重點、下一站起點）換AI接續。用文字一問一答也可以，他手機會唸文字；一次一題、等他說下一題。先打招呼再問第一題。";
 function buildPagePrompt(page){
 var lines = [];
 lines.push("請你扮演溫柔的真人記者，用語音陪視障夥伴許哲誠完成 BNI 一對一表格的" + PAGE_NAMES[page] + "。他只能口頭回答，不要叫他看畫面或打字。這份指令貼給任何有語音對話的 AI 都能執行。");
@@ -829,6 +977,7 @@ lines.push((n+1) + ". 欄位「" + x.q.field + "」：" + x.q.prompt);
 });
 lines.push("這一頁問完，先口頭摘要連結點清單請他本人確認，再輸出文字總結，格式：『" + PAGE_NAMES[page] + "』逐欄「欄位名：內容」，沒回答寫（未填寫），成果分本人親口確認/AI整理/還沒確認三種標明。");
 lines.push("最後必須輸出可複製的接力摘要，格式：『接力摘要｜已完成：" + PAGE_NAMES[page] + "；答案重點：逐欄列出；下一頁從：下一頁第一題開始』。額度或對話快結束時也要先給接力摘要，換另一個 AI 貼上就能接續。");
+lines.push("用文字一問一答也可以，哲誠的手機會把文字唸出來；一次只問一題、等他說下一題。");
 lines.push("現在先溫柔打招呼、說明規則，再問第一題。如果哲誠貼了接力摘要，先唸出已完成進度，再從下一題接著問。");
 return lines.join("\n");
 }
@@ -847,12 +996,12 @@ $(id).addEventListener("click", function(){ silentCopy($("chatgptPrompt").textCo
 });
 $("geminiBtn").addEventListener("click", function(){
 silentCopy($("chatgptPrompt").textContent);
-speak("指令已經複製好了。打開 Gemini 後貼上，再開 Gemini Live 語音，說開始就可以。");
+speakFixed("gemini", "指令已經複製好了。打開 Gemini 後貼上，再開 Gemini Live 語音，說開始就可以。");
 window.open("https://gemini.google.com/app", "_blank", "noopener");
 });
 [1,2,3,4].forEach(function(page){
 $("copyPage" + page + "Btn").addEventListener("click", function(){
-copyText(buildPagePrompt(page), "第 " + page + " 頁指令已經複製好了，貼給任何 AI 再開語音對話就可以。");
+copyText(buildPagePrompt(page), "第 " + page + " 頁指令已經複製好了，貼給任何 AI 再開語音對話就可以。", "copypage" + page);
 });
 });
 if(!SR) showNoRecog();
@@ -883,9 +1032,10 @@ prefix = "哲誠，歡迎回來。我們上次到第 " + QUESTIONS[idx].page + "
 prefix = "哲誠你好，歡迎來到 BNI AI 一對一訪談室。先講清楚：這張表不是考試，是讓夥伴用最短時間認識你、信任你的證照。今天我們做第一版，以後每次一對一都可以再修，不用一次完美。請找一個安靜、只有你一個人的地方慢慢講。一共四站、約 " + TOTAL +
 " 題，可以分次完成，每站一坐就好，累了隨時說「先休息」，答案會存好。每一欄都是連結點，答案越具體、越多越好。操作方法是這樣：我唸完題目，會嗶一聲，你點一下答案框，再點鍵盤上的麥克風，慢慢講你的回答。講完，口頭說「下一題」，等一下下，我就會唸下一題。你不說下一題，我就安靜等，絕對不會催你。想重聽題目，就說「重複一次」；想慢慢想，就說「讓我想一下」；說錯了，就說「剛才說錯了」，這一題會清空重來。也可以不說口令，直接點大按鈕。我們開始第一站，會員資料表。";
 }
+var prefixClip = prefix.indexOf("歡迎回來") >= 0 ? ("resume" + QUESTIONS[idx].page) : "intro";
 resumed = true;
 $("interviewCard").scrollIntoView({behavior:"smooth", block:"start"});
-askCurrent(prefix);
+askCurrent(prefix, prefixClip);
 });
 var wakeLock = null;
 function requestWakeLock(){
@@ -917,16 +1067,16 @@ answers[idx] = again.cleanText; save();
 executeCommand(again.command);
 }, 1500);
 });
-$("repeatBtn").addEventListener("click", function(){ speak(QUESTIONS[idx].prompt, startListening);});
+$("repeatBtn").addEventListener("click", function(){ playClip(qClipId(idx), QUESTIONS[idx].prompt, startListening);});
 $("prevBtn").addEventListener("click", goPrevQuestion);
 $("nextBtn").addEventListener("click", goNextQuestion);
 $("skipBtn").addEventListener("click", function(){
 answers[idx] = $("answerBox").value; save();
-speak("好，這一題先跳過，沒關係。", goNextQuestion);
+speakFixed("skip", "好，這一題先跳過，沒關係。", goNextQuestion);
 });
 $("summaryBtn").addEventListener("click", function(){
 answers[idx] = $("answerBox").value; save();
-speak(pageSummaryText(QUESTIONS[idx].page) + "我們回到這一題，你慢慢講，講完說「下一題」。", startListening);
+speakSummary(QUESTIONS[idx].page, "summaryback", "我們回到這一題，你慢慢講，講完說「下一題」。", startListening);
 });
 $("deleteBtn").addEventListener("click", deleteLastSentence);
 $("restBtn").addEventListener("click", restNow);
@@ -942,7 +1092,7 @@ startListening();
 });
 $("nextPageBtn").addEventListener("click", goNextPage);
 $("readSummaryBtn").addEventListener("click", function(){
-speak(pageSummaryText(summaryPage) + "想修改說「回去修改」，沒問題說「下一頁」。", startListening);
+speakSummary(summaryPage, "summarytail2", "想修改說「回去修改」，沒問題說「下一頁」。", startListening);
 });
 $("backEditBtn").addEventListener("click", function(){
 idx = pageQuestions(summaryPage)[0].i;
@@ -954,11 +1104,13 @@ $("backToEditBtn").addEventListener("click", function(){
 idx = pageQuestions(4)[0].i;
 $("doneCard").classList.add("hidden");
 $("interviewCard").classList.remove("hidden");
-askCurrent("好，我們回到第四頁慢慢改。改完一樣一頁一頁往下走，就會回到完成頁。");
+askCurrent("好，我們回到第四頁慢慢改。改完一樣一頁一頁往下走，就會回到完成頁。", "backedit4");
 });
 $("readTableBtn").addEventListener("click", function(){
-if(speaking && "speechSynthesis" in window){
-window.speechSynthesis.cancel(); speaking = false;
+if(speaking){
+stopAudio();
+if("speechSynthesis" in window) window.speechSynthesis.cancel();
+speaking = false;
 setStatus("好，先停下來。想再聽，按「唸給我聽」。");
 return;
 }
@@ -970,7 +1122,7 @@ speak(chunks[i++], next);
 })();
 });
 $("copyTableBtn").addEventListener("click", function(){
-copyText(buildTable(), "表格已經複製好了，可以貼到任何地方。");
+copyText(buildTable(), "表格已經複製好了，可以貼到任何地方。", "copytable");
 });
 $("downloadBtn").addEventListener("click", function(){
 var blob = new Blob([buildTable()], {type:"text/plain;charset=utf-8"});
@@ -979,19 +1131,32 @@ a.href = URL.createObjectURL(blob);
 a.download = "許哲誠一對一表格.txt";
 document.body.appendChild(a); a.click(); document.body.removeChild(a);
 setTimeout(function(){ URL.revokeObjectURL(a.href);}, 2000);
-speak("文字檔已經下載好了。");
+speakFixed("download", "文字檔已經下載好了。");
 });
 $("copyPromptBtnTop").addEventListener("click", function(){
-copyText($("chatgptPrompt").textContent, "ChatGPT 完整訪談指令已經複製好了，貼到 ChatGPT 再開語音對話就可以。");
+copyText($("chatgptPrompt").textContent, "訪談指令已經複製好了，貼給任何 AI 再開語音對話就可以。", "copyprompt");
 });
 $("copyPromptBtn").addEventListener("click", function(){
-copyText($("chatgptPrompt").textContent, "ChatGPT 訪談指令已經複製好了，貼到 ChatGPT 再開語音對話就可以。");
+copyText($("chatgptPrompt").textContent, "訪談指令已經複製好了，貼給任何 AI 再開語音對話就可以。", "copyprompt");
 });
 $("resetBtn").addEventListener("click", function(){
 if(confirm("確定要清除這台裝置裡存的全部答案，從第一題重新開始嗎？")){
 try{ localStorage.removeItem(LS_KEY);}catch(e){}
 location.reload();
 }
+});
+$("faqBtn").addEventListener("click", enterFaq);
+$("faqSubmitBtn").addEventListener("click", function(){ submitFaq($("faqBox").value); });
+$("faqBackBtn").addEventListener("click", exitFaq);
+var faqTimer = null;
+$("faqBox").addEventListener("input", function(){
+  if(state !== "faq") return;
+  if(faqTimer) clearTimeout(faqTimer);
+  if(this.value.indexOf("我問完了") < 0) return;
+  var box = this;
+  faqTimer = setTimeout(function(){
+    if(state === "faq" && box.value.indexOf("我問完了") >= 0) submitFaq(box.value);
+  }, 1500);
 });
 $("sendBtn").addEventListener("click", function(e){
 if(sendConfirmed) return;
@@ -1006,12 +1171,12 @@ if($("sendMessage").value.indexOf("電話留空") < 0){
 $("sendMessage").value = "（電話留空，請直接聯繫許哲誠本人）\n" + $("sendMessage").value;
 }
 }
-speak("按下確認，表格會傳給大樹教練。");
+speakFixed("sendconfirm", "按下確認，表格會傳給大樹教練。");
 if(confirm("按下確認，表格會傳給大樹教練。確定要傳送嗎？")){
 sendConfirmed = true;
 $("sendForm").requestSubmit($("sendBtn"));
 }else{
-speak("好，先不傳。表格還在這裡，你可以先聽一遍，或回去修改。");
+speakFixed("sendcancel", "好，先不傳。表格還在這裡，你可以先聽一遍，或回去修改。");
 }
 });
 </script>
