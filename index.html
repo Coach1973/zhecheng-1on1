@@ -12,6 +12,11 @@
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;background:#fffaf0;color:#3d2817;font-size:22px;line-height:1.7;word-break:keep-all;line-break:strict;overflow-wrap:break-word;overflow-x:clip}
+.playbar{position:fixed;left:0;right:0;bottom:0;z-index:50;background:#fff6e0;border-top:4px solid #8a5a1e;padding:12px 16px calc(12px + env(safe-area-inset-bottom));box-shadow:0 -8px 24px rgba(74,47,29,.25)}
+.playbar .playstatus{font-size:21px;font-weight:900;color:#6d4510;text-align:center;margin:0 0 8px;line-height:1.45}
+.playbar .playbtns{display:flex;gap:12px;max-width:920px;margin:0 auto}
+.playbar .playbtns .btn{flex:1 1 0;min-height:68px;font-size:25px;padding:8px 4px;line-height:1.35}
+body.playingbar{padding-bottom:190px}
 @media (max-width:560px){body{word-break:normal;overflow-wrap:anywhere}}
 small{font-size:inherit}
 img{max-width:100%;height:auto}
@@ -138,6 +143,7 @@ footer p{margin:0}
     </div>
     <button class="btn" id="copyPromptBtnTop" type="button" aria-label="一鍵複製完整訪談指令，通用版" style="width:100%;margin-top:14px">一鍵複製完整訪談指令（通用版）</button>
     <h2 class="qtitle" style="margin-top:34px">保證路徑：這一頁聽寫訪談</h2>
+    <div class="notice" role="note"><b>先講清楚：</b>保證路徑這一頁沒有即時一問一答，這一頁是唸題目給你聽、你用聽寫回答。只有上面 ChatGPT 那個介面才可以一問一答，而且隨時可以打斷。</div>
     <p class="qprompt">完全不用 AI 額度、不用帳號的保證路徑：AI 額度用完，也能在這一頁完成整份表格。這一頁唸題目，你用 iPhone 鍵盤麥克風聽寫回答，答案自動存在這台裝置、自動整理成表格，最後可以直接傳給大樹教練。</p>
     <p class="progress" id="progressText" aria-live="polite">一共四頁、約 36 題</p>
     <div class="bar" aria-hidden="true"><i id="progressBar"></i></div>
@@ -173,7 +179,7 @@ footer p{margin:0}
   <div class="card hidden" id="faqCard">
     <p class="status" id="faqStatus" aria-live="polite">你問，我聽著</p>
     <h2 class="qtitle" tabindex="-1" id="faqTitle">我有問題</h2>
-    <p class="qprompt" aria-live="polite">慢慢講你的問題，講完說「我問完了」，或按「送出問題」大按鈕。常見的問題我會馬上用文字和聲音回答；答不出來的會先記下來，隨表格一起傳給大樹教練。</p>
+    <p class="qprompt" aria-live="polite">慢慢講你的問題，講完說「我問完了」，或按「送出問題」大按鈕。常見的問題這一頁會播預錄好的回答（不是即時對答）；答不出來的會先記下來，隨表格一起傳給大樹教練。</p>
     <label class="anslabel" for="faqBox">你的問題（說的話會出現在這裡，也可以打字或用鍵盤麥克風聽寫）</label>
     <textarea class="answer" id="faqBox" rows="3" aria-label="你的問題輸入框"></textarea>
     <p class="qprompt" id="faqAnswer" aria-live="polite"></p>
@@ -276,7 +282,7 @@ footer p{margin:0}
       <li>說 <b>「我想補充」</b>：繼續補充這一題，講完再說「下一題」。</li>
       <li>說 <b>「剛才說錯了」</b>：清空這一題，重新回答。</li>
       <li>說 <b>「再說一次」</b>：跟「重複一次」一樣，再唸一次題目。</li>
-      <li>說 <b>「我有問題」</b>：隨時提問，常見問題馬上回答，答不出來的會記下來傳給教練。</li>
+      <li>說 <b>「我有問題」</b>：常見問題會播預錄好的回答，答不出來的會記下來傳給教練。想即時一問一答、隨時打斷，請用上面 ChatGPT 那個介面。</li>
     </ul>
     <p>你不說話也沒關係，這一頁會安靜等你，絕對不會自己跳到下一題。</p>
   </section>
@@ -305,6 +311,14 @@ footer p{margin:0}
   </section>
 </div>
 
+<div class="playbar hidden" id="playBar" role="region" aria-label="語音播放控制">
+  <p class="playstatus" id="playStatus" aria-live="polite">語音播放中</p>
+  <div class="playbtns">
+    <button class="btn primary" id="pauseResumeBtn" type="button" aria-label="暫停播放">暫停</button>
+    <button class="btn" id="stopPlayBtn" type="button" aria-label="停止播放，進到下一步">停止</button>
+    <button class="btn" id="replayBtn" type="button" aria-label="重播這一段語音">重播</button>
+  </div>
+</div>
 <footer>
   <p>本網頁由 MUSE AI 製作</p>
   <p>出品人 <a href="https://www.bymyway.com/">大樹教練</a></p>
@@ -483,8 +497,101 @@ function setStatus(text, listening){
   $("srStatus").textContent = text;
 }
 
-function speak(text, after){
-  stopRecog(); stopAudio();
+/* 播放控制：所有預錄音檔與瀏覽器語音備援共用一條控制列，
+   暫停／繼續從暫停處接著播，停止進下一步，重播本段。
+   暫停期間 speaking 維持 true，聽寫不會啟動；播完或按停止才呼叫 after。 */
+var playback = null;      /* 目前這一段：{kind,audio,id,text,after,seq,paused,done,label} */
+var lastPlayback = null;  /* 最近一段，供停止/播完後重播 */
+function updatePlayBar(statusText){
+  var bar = $("playBar"); if(!bar) return;
+  bar.classList.remove("hidden");
+  document.body.classList.add("playingbar");
+  if(statusText) $("playStatus").textContent = statusText;
+  var pr = $("pauseResumeBtn"), st = $("stopPlayBtn"), rp = $("replayBtn");
+  var active = playback && !playback.done;
+  pr.disabled = !active;
+  st.disabled = !active;
+  rp.disabled = !(active || lastPlayback);
+  if(active && playback.paused){
+    pr.textContent = "繼續播放";
+    pr.setAttribute("aria-label", "繼續播放，從暫停的地方接著播");
+  }else{
+    pr.textContent = "暫停";
+    pr.setAttribute("aria-label", "暫停播放");
+  }
+}
+function finishPlayback(pb, advance){
+  if(!pb || pb.done) return;
+  pb.done = true;
+  if(playback === pb) playback = null;
+  lastPlayback = pb;
+  speaking = false;
+  if(currentAudio === pb.audio) currentAudio = null;
+  updatePlayBar(advance ? "這一段播完了" : "已停止播放。想再聽，按「重播這一段」");
+  if(advance && pb.after) pb.after();
+}
+function haltPlayback(pb){
+  /* 只停聲音、不進下一步（新的一段要開始，或重播時用） */
+  if(!pb || pb.done) return;
+  pb.done = true;
+  if(pb.kind === "clip" && pb.audio){ try{ pb.audio.pause(); }catch(e){} }
+  if(pb.kind === "tts" && "speechSynthesis" in window) window.speechSynthesis.cancel();
+  if(playback === pb) playback = null;
+  lastPlayback = pb;
+  speaking = false;
+  if(currentAudio === pb.audio) currentAudio = null;
+}
+function stopAudio(){ haltPlayback(playback); }
+function pauseResumePlayback(){
+  var pb = playback;
+  if(!pb || pb.done) return;
+  if(pb.paused){
+    pb.paused = false;
+    if(pb.kind === "clip" && pb.audio){
+      var pr = pb.audio.play();
+      if(pr && pr.catch) pr.catch(function(){});
+    }else if(pb.kind === "tts" && "speechSynthesis" in window){
+      window.speechSynthesis.resume();
+    }
+    updatePlayBar("繼續播放中…想停一下，按「暫停」");
+    setStatus("繼續播放中…");
+  }else{
+    pb.paused = true;
+    if(pb.kind === "clip" && pb.audio){ try{ pb.audio.pause(); }catch(e){} }
+    else if(pb.kind === "tts" && "speechSynthesis" in window) window.speechSynthesis.pause();
+    updatePlayBar("已暫停。按「繼續播放」從這裡接著聽，或按「停止」進下一步");
+    setStatus("已暫停，按「繼續播放」接著聽。");
+  }
+}
+function stopPlayback(){
+  var pb = playback;
+  if(!pb || pb.done) return;
+  if(pb.kind === "clip" && pb.audio){ try{ pb.audio.pause(); }catch(e){} }
+  if(pb.kind === "tts" && "speechSynthesis" in window) window.speechSynthesis.cancel();
+  var seq = pb.seq;
+  if(seq && seq.active){
+    /* 連續播放（開場+題目、總結、唸表格）按停止：跳過剩下的段落，直接進下一步 */
+    seq.active = false;
+    finishPlayback(pb, false);
+    updatePlayBar("已停止播放，進到下一步。想再聽，按「重播這一段」");
+    if(seq.after) seq.after();
+  }else{
+    finishPlayback(pb, true);
+    updatePlayBar("已停止播放，進到下一步。想再聽，按「重播這一段」");
+  }
+}
+function replayPlayback(){
+  var pb = (playback && !playback.done) ? playback : lastPlayback;
+  if(!pb) return;
+  var seq = pb.seq;
+  if(seq) seq.active = false; /* 重播只重播本段，不再接續後面的段落 */
+  haltPlayback(playback);
+  if(pb.kind === "clip") playClip(pb.id, pb.text, pb.after);
+  else speak(pb.text, pb.after);
+}
+
+function speak(text, after, seq){
+  stopRecog(); haltPlayback(playback);
   if(!("speechSynthesis" in window)){
     setStatus("這一台裝置不能唸出聲音，請看畫面上的題目，用說話或打字回答。");
     if(after) after();
@@ -498,12 +605,21 @@ function speak(text, after){
        || voices.filter(function(x){ return /^zh/i.test(x.lang); })[0];
   if(v) u.voice = v;
   speaking = true;
-  setStatus("我正在唸題目，唸完會嗶一聲…");
-  var done = false;
-  function finish(){ if(done) return; done = true; speaking = false; if(after) after(); }
-  u.onend = finish; u.onerror = finish;
-  try{ window.speechSynthesis.speak(u); }catch(e){ finish(); return; }
-  setTimeout(finish, Math.max(5000, text.length * 420));
+  var pb = {kind:"tts", audio:null, id:null, text:text, after:after, seq:seq || null, paused:false, done:false};
+  playback = pb;
+  setStatus("我正在唸，唸完會嗶一聲…想停一下，按畫面下方「暫停」");
+  updatePlayBar("播放中…想停一下，按「暫停」");
+  u.onend = function(){ finishPlayback(pb, true); };
+  u.onerror = function(){ if(!pb.paused) finishPlayback(pb, true); };
+  try{ window.speechSynthesis.speak(u); }catch(e){ finishPlayback(pb, true); return; }
+  /* 保險計時：暫停中不算時間，繼續後重新計 */
+  var startedAt = Date.now(), budget = Math.max(5000, text.length * 420);
+  (function tick(){
+    if(pb.done) return;
+    if(pb.paused){ startedAt = Date.now(); setTimeout(tick, 500); return; }
+    if(Date.now() - startedAt >= budget){ finishPlayback(pb, true); return; }
+    setTimeout(tick, 500);
+  })();
 }
 
 /* 預錄自然語音（Muse 自己的聲音）：固定語句播音檔，動態內容用瀏覽器語音備援。
@@ -513,37 +629,41 @@ var WISDOM_TEXTS = {"wisdom0": "先講這張表的智慧。這張表不是資料
 var AUDIO_BASE = (location.hostname === "event.bymyway.com")
   ? "https://event.bymyway.com/curated/zhecheng-1on1-audio/audio/" : "audio/";
 var currentAudio = null;
-function stopAudio(){
-  if(currentAudio){ try{ currentAudio.pause(); }catch(e){} currentAudio = null; }
-}
 function qClipId(i){ return "q" + ("0" + (i + 1)).slice(-2); }
 function preloadClip(id){
   try{ var a = new Audio(AUDIO_BASE + id + ".mp3"); a.preload = "auto"; }catch(e){}
 }
-function playClip(id, fallbackText, after){
-  stopRecog(); stopAudio();
+function playClip(id, fallbackText, after, seq){
+  stopRecog(); haltPlayback(playback);
   if("speechSynthesis" in window) window.speechSynthesis.cancel();
   speaking = true;
-  setStatus("我正在唸題目，唸完會嗶一聲…");
-  var done = false;
-  function finish(){ if(done) return; done = true; speaking = false; currentAudio = null; if(after) after(); }
-  function fallback(){ if(done) return; done = true; speaking = false; currentAudio = null; speak(fallbackText, after); }
+  setStatus("我正在唸，唸完會嗶一聲…想停一下，按畫面下方「暫停」");
   var a;
-  try{ a = new Audio(EMBEDDED_CLIPS[id] || (AUDIO_BASE + id + ".mp3")); }catch(e){ fallback(); return; }
+  try{ a = new Audio(EMBEDDED_CLIPS[id] || (AUDIO_BASE + id + ".mp3")); }
+  catch(e){ speak(fallbackText, after, seq); return; }
+  var pb = {kind:"clip", audio:a, id:id, text:fallbackText, after:after, seq:seq || null, paused:false, done:false};
+  playback = pb;
   currentAudio = a;
   a.preload = "auto";
-  a.onended = finish;
-  a.onerror = fallback;
+  updatePlayBar("播放中…想停一下，按「暫停」");
+  a.onended = function(){ finishPlayback(pb, true); };
+  a.onerror = function(){ if(!pb.done && !pb.paused){ haltPlayback(pb); speak(fallbackText, after, seq); } };
   var pr = a.play();
-  if(pr && pr.catch) pr.catch(fallback);
-  setTimeout(function(){ if(!done && a.paused && a.currentTime === 0) fallback(); }, 6000);
+  if(pr && pr.catch) pr.catch(function(){ if(!pb.done && !pb.paused){ haltPlayback(pb); speak(fallbackText, after, seq); } });
+  setTimeout(function(){
+    if(!pb.done && !pb.paused && a.paused && a.currentTime === 0){ haltPlayback(pb); speak(fallbackText, after, seq); }
+  }, 6000);
 }
 function speakSeq(parts, after){
-  if(!parts.length){ if(after) after(); return; }
-  var first = parts[0], rest = parts.slice(1);
-  var next = function(){ speakSeq(rest, after); };
-  if(first.clip) playClip(first.clip, first.text, next);
-  else speak(first.text, next);
+  var seq = {active:true, after:after};
+  (function step(list){
+    if(!seq.active) return;
+    if(!list.length){ seq.active = false; if(after) after(); return; }
+    var first = list[0], rest = list.slice(1);
+    var next = function(){ step(rest); };
+    if(first.clip) playClip(first.clip, first.text, next, seq);
+    else speak(first.text, next, seq);
+  })(parts);
 }
 function speakFixed(id, text, after){ playClip(id, text, after); }
 function summaryLinesText(page){
@@ -880,7 +1000,7 @@ function enterFaq(){
   $("faqStatus").textContent = "你問，我聽著";
   $("faqCard").scrollIntoView({behavior:"smooth", block:"start"});
   try{ $("faqTitle").focus({preventScroll:true}); }catch(e){}
-  speakFixed("faqintro", "好，你問，我聽著。請慢慢講你的問題，講完說「我問完了」，或按「送出問題」大按鈕。常見的問題我會馬上回答你；我答不出來的，會先記下來，隨表格一起傳給大樹教練。", startListening);
+  speakFixed("faqintro", "好，你問，我聽著。請慢慢講你的問題，講完說「我問完了」，或按「送出問題」大按鈕。常見的問題我會播預錄好的回答給你聽；我答不出來的，會先記下來，隨表格一起傳給大樹教練。", startListening);
 }
 function exitFaq(){
   $("faqCard").classList.add("hidden");
@@ -1208,19 +1328,8 @@ $("interviewCard").classList.remove("hidden");
 askCurrent("好，我們回到第四頁慢慢改。改完一樣一頁一頁往下走，就會回到完成頁。", "backedit4");
 });
 $("readTableBtn").addEventListener("click", function(){
-if(speaking){
-stopAudio();
-if("speechSynthesis" in window) window.speechSynthesis.cancel();
-speaking = false;
-setStatus("好，先停下來。想再聽，按「唸給我聽」。");
-return;
-}
-var chunks = buildTable().split(/\n+/).filter(Boolean);
-var i = 0;
-(function next(){
-if(i >= chunks.length){ setStatus("唸完了。沒問題的話，可以按「傳給大樹教練」。"); return;}
-speak(chunks[i++], next);
-})();
+var chunks = buildTable().split(/\n+/).filter(Boolean).map(function(t){ return {text:t}; });
+speakSeq(chunks, function(){ setStatus("唸完了。沒問題的話，可以按「傳給大樹教練」。"); });
 });
 $("copyTableBtn").addEventListener("click", function(){
 copyText(buildTable(), "表格已經複製好了，可以貼到任何地方。", "copytable");
@@ -1259,6 +1368,9 @@ $("faqBox").addEventListener("input", function(){
     if(state === "faq" && box.value.indexOf("我問完了") >= 0) submitFaq(box.value);
   }, 1500);
 });
+$("pauseResumeBtn").addEventListener("click", pauseResumePlayback);
+$("stopPlayBtn").addEventListener("click", stopPlayback);
+$("replayBtn").addEventListener("click", replayPlayback);
 $("sendBtn").addEventListener("click", function(e){
 if(sendConfirmed) return;
 e.preventDefault();
