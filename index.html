@@ -809,6 +809,12 @@ if($("sendMessage").value === lastBuiltTable){
 lastBuiltTable = buildTable();
 $("sendMessage").value = lastBuiltTable;
 }
+if(!$("sendPhone").value.trim()){
+$("sendPhone").value = "00000000";
+if($("sendMessage").value.indexOf("電話留空") < 0){
+$("sendMessage").value = "（電話留空，請直接聯繫許哲誠本人）\n" + $("sendMessage").value;
+}
+}
 speak("按下確認，表格會傳給大樹教練。");
 if(confirm("按下確認，表格會傳給大樹教練。確定要傳送嗎？")){
 sendConfirmed = true;
