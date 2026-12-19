@@ -51,6 +51,10 @@ textarea.answer{width:100%;min-height:150px;font-size:23px;line-height:1.65;font
 .btn.primary{background:#6d4510;color:#fffaf0;border-color:#4a2f1d}
 .btn.primary:hover{background:#7f5214}
 .btn:disabled{opacity:.45;cursor:not-allowed}
+.btnrow.big .btn{min-height:88px;font-size:27px}
+a.btn{display:flex;align-items:center;justify-content:center;text-decoration:none;text-align:center}
+.steps{font-size:24px;line-height:1.8;text-align:left;background:#fdf3da;border:2px dashed #c9ab72;border-radius:20px;padding:18px 24px;margin:18px 0}
+.steps b{color:#8a5a00}
 .commands{background:#fdf3da;border:2px dashed #c9ab72;border-radius:20px;padding:20px 24px;margin:26px 0}
 .commands h2,.section h2{font-size:30px;margin:0 0 12px;color:#4a2f1d}
 .commands ul{margin:0;padding-left:1.3em}
@@ -97,7 +101,8 @@ footer p{margin:0}
     <p class="progress" id="progressText">一共四頁、約 34 題</p>
     <div class="bar" aria-hidden="true"><i id="progressBar"></i></div>
     <button class="bigbtn" id="startBtn" type="button" aria-label="開始訪談，按下後會先聽到說明，再開始第一題">開始訪談</button>
-    <p class="sub" style="text-align:center" id="startHint">按下按鈕後，請允許使用麥克風。每一題唸完，會嗶一聲，然後開始聽你說話。</p>
+    <p class="sub" style="text-align:center" id="startHint">按下按鈕後，會先唸操作說明和第一題。每一題唸完會嗶一聲，再點答案框、用鍵盤麥克風慢慢講。</p>
+    <div class="steps" aria-label="iPhone 操作步驟"><b>iPhone 操作步驟（給哲誠和協助者）：</b><br>1. 按「開始訪談」，先聽題目唸完。<br>2. 點一下大答案框，再點鍵盤上的<b>麥克風</b>，慢慢講回答。<br>3. 講完口頭說<b>「下一題」</b>，等一下下，就會自動唸下一題。<br>也可以不說口令，直接點畫面上的<b>「下一題」大按鈕</b>。</div>
     <div class="notice hidden" id="noRecogNotice" role="note"></div>
   </div>
 
@@ -109,11 +114,11 @@ footer p{margin:0}
     <label class="anslabel" for="answerBox">你的回答（說的話會出現在這裡，也可以直接打字或用鍵盤麥克風聽寫修改）</label>
     <textarea class="answer" id="answerBox" rows="5" aria-describedby="interimText"></textarea>
     <p class="interim" id="interimText"></p>
-    <div class="btnrow">
-      <button class="btn" id="repeatBtn" type="button">重複題目</button>
-      <button class="btn" id="prevBtn" type="button">上一題</button>
-      <button class="btn" id="skipBtn" type="button">跳過這一題</button>
-      <button class="btn primary" id="nextBtn" type="button">下一題</button>
+    <div class="btnrow big">
+      <button class="btn" id="repeatBtn" type="button" aria-label="重複問題，再唸一次這一題">重複問題</button>
+      <button class="btn" id="prevBtn" type="button" aria-label="上一題，回去修改上一題">上一題</button>
+      <button class="btn" id="skipBtn" type="button" aria-label="跳過這一題，先不回答">跳過</button>
+      <button class="btn primary" id="nextBtn" type="button" aria-label="下一題，這一題講完了，進到下一題">下一題</button>
     </div>
     <div class="btnrow">
       <button class="btn" id="summaryBtn" type="button">總結這一頁</button>
@@ -181,6 +186,8 @@ footer p{margin:0}
   <section class="card section" aria-label="給 ChatGPT 的訪談指令">
     <h2>另一條路：給 ChatGPT 的訪談指令</h2>
     <p>這一頁的語音訪談不用帳號，打開就能用。如果想用 ChatGPT 語音對話完成，對話會更自然，不過需要哲誠自己的 ChatGPT 帳號。做法很簡單：按下面按鈕複製整段指令，貼到 ChatGPT，再開語音對話就可以了。</p>
+    <a class="btn primary" id="chatgptLink" href="https://chatgpt.com/" target="_blank" rel="noopener" aria-label="用 ChatGPT 語音訪談，點開後指令會先填好，再按語音模式說開始" style="width:100%;min-height:88px;font-size:27px;margin-bottom:12px">用 ChatGPT 語音訪談</a>
+    <p>點開後指令會先填在輸入框裡，再按 ChatGPT 的<b>語音模式</b>，說「開始」就可以對話了。下面的一鍵複製是完整版指令，內容更詳細。</p>
     <button class="btn primary" id="copyPromptBtn" type="button" style="width:100%">一鍵複製 ChatGPT 訪談指令</button>
     <pre class="prompttext" id="chatgptPrompt" tabindex="0" aria-label="給 ChatGPT 的訪談指令全文"></pre>
   </section>
@@ -391,8 +398,10 @@ function stopRecog(){
 function startListening(){
   if(state === "done") return;
   if(!SR){
-    setStatus("這一台裝置不支援語音辨識。請點答案框，用鍵盤上的麥克風聽寫，或直接打字；也可以用頁面下方 ChatGPT 指令那條路。");
-    showNoRecog();
+    beep();
+    setStatus("請點答案框，點鍵盤上的麥克風慢慢講，講完說「下一題」", true);
+    var box = $("answerBox");
+    try{ box.focus({preventScroll:true}); box.setSelectionRange(box.value.length, box.value.length); }catch(e){}
     return;
   }
   wantListen = true;
@@ -436,7 +445,7 @@ function startListening(){
 function showNoRecog(){
   var n = $("noRecogNotice");
   n.classList.remove("hidden");
-  n.textContent = "提醒：這一台裝置（例如 iPhone 的 Safari）可能不支援網頁語音辨識。備援方法有兩個：一、點答案框，用鍵盤上的麥克風聽寫，或直接打字回答，再按「下一題」按鈕；二、用頁面下方「給 ChatGPT 的訪談指令」，複製貼到 ChatGPT 再開語音對話。題目朗讀和按鈕操作不受影響。";
+  n.textContent = "iPhone 用法：這一頁會唸題目給你聽，你點答案框、用鍵盤上的麥克風聽寫回答，講完說「下一題」就會自動進下一題；也可以直接點「下一題」大按鈕。另一條路是頁面下方的 ChatGPT 語音訪談按鈕。";
 }
 
 function pageQuestions(page){
@@ -466,7 +475,6 @@ function renderQuestion(){
 function askCurrent(prefix){
   state = "asking";
   renderQuestion();
-  $("qTitle").focus({preventScroll:true});
   speak((prefix || "") + QUESTIONS[idx].prompt, startListening);
 }
 
@@ -536,7 +544,19 @@ function goNextPage(){
   askCurrent("好，我們進到" + PAGE_NAMES[summaryPage + 1] + "。");
 }
 
+function normalizeConfirm(){
+  var q = QUESTIONS[idx], v = $("answerBox").value || "";
+  if(q.confirm && q.preset && v.indexOf(q.preset) === 0){
+    var rest = v.slice(q.preset.length).replace(/^[，。、；：！？\s]+/,"").replace(/[，。、；：！？\s]+$/,"").trim();
+    if(!rest || (/^(對|沒錯|正確|是的|好|可以|喜歡|沒問題|嗯)/.test(rest) && rest.length <= 6)){
+      $("answerBox").value = q.preset;
+    }else{
+      $("answerBox").value = rest;
+    }
+  }
+}
 function goNextQuestion(){
+  normalizeConfirm();
   answers[idx] = $("answerBox").value; save();
   var q = QUESTIONS[idx];
   var inPage = pageQuestions(q.page);
@@ -583,7 +603,32 @@ function handleFinal(raw){
   }
   if(state !== "asking") return;
   appendAnswer(parsed.cleanText);
-  switch(parsed.command){
+  executeCommand(parsed.command);
+}
+
+/* iPhone 鍵盤聽寫：偵測答案結尾口令（容忍標點空白），回傳 {command, cleanText} 或 null */
+var TRAILING_COMMANDS = [
+  ["下一個客戶","nextClient"],["總結這一頁","summary"],["刪掉剛才那句","deleteLast"],
+  ["跳過這一題","skip"],["下一個問題","next"],["重複一次","repeat"],["上一題","prev"],
+  ["下一頁","nextPage"],["下一題","next"],["先休息","rest"],["跳過","skip"]
+];
+function detectTrailingCommand(text){
+  var t = (text || "").replace(/[，。、；：！？\s]+$/,"");
+  for(var i = 0; i < TRAILING_COMMANDS.length; i++){
+    var pat = TRAILING_COMMANDS[i][0];
+    if(t.length >= pat.length && t.slice(t.length - pat.length) === pat){
+      var clean = t.slice(0, t.length - pat.length)
+        .replace(/[，。、；：！？\s]+$/,"")
+        .replace(/(好了|好啦)$/,"")
+        .replace(/[，。、；：！？\s]+$/,"").trim();
+      return {command:TRAILING_COMMANDS[i][1], cleanText:clean};
+    }
+  }
+  return null;
+}
+
+function executeCommand(command){
+  switch(command){
     case "next": case "nextPage": goNextQuestion(); break;
     case "prev": goPrevQuestion(); break;
     case "skip":
@@ -697,6 +742,8 @@ return lines.join("\n");
 /* 初始化 */
 load();
 $("chatgptPrompt").textContent = buildChatGptPrompt();
+var CHATGPT_COMPACT = "請扮演溫柔記者，用語音陪視障的許哲誠完成 BNI 一對一表格，他只能口頭回答，不要叫他看畫面或打字。規則：一次一問、先講定義或例子再問、明說慢慢來不催；只有他說「下一題」才進下一題，絕不自己跳題；重複一次/上一題/跳過/先休息/總結這一頁照做；每頁問完先唸總結確認，他說「下一頁」才繼續；地址只問縣市區域，秘密可跳過。預設：發言人許哲誠、類別即興療癒演出、職業即興鋼琴演奏家、公司暫名可愛小男孩工作室請他確認；三歲電子琴、六歲拜薛雅惠、十一歲拜范德騰。第一頁會員資料：基本資料確認、公司名、地址、行業經驗、上一份工作、配偶、小孩、寵物、業餘愛好（每週固定做的事）、感興趣活動、住過地方、強烈願望、成功關鍵、沒人知道的秘密。第二頁 GAINS：G 目標（公司或個人想達到的目的，或滿足個人與重要他人的要求；明確自己與他人的目標是建立關係的重要方式，問近中長期）、A 成就（驕傲能說嘴的事）、I 興趣喜好（多才多藝系統展開）、N 人際關係（同學會校友會社團音樂協會）、S 技巧（人際天賦獨特思維）。第三頁：業務人脈圈（賣鋼琴琴譜、調音師、中古鋼琴維修、燕尾服、接送司機，請增刪）、前三名、好的引薦、不好的引薦、最近10位客戶（一個一個問，湊不到沒關係）、理想引薦條件。第四頁 Dance Card 九題：1產品服務詳細說明 2與競爭對手不同 3目標市場主力客群 4尚未加入分會的人脈圈 5聽到什麼話表示有引薦機會 6好的開場白 7如何衡量引薦質量 8不合適的引薦 9一般人誤解與如何回應。全部問完輸出 BNI 四頁格式完整表格（欄位名：內容，客戶逐位編號），輸出前先唸給他確認。先打招呼說明規則，再問第一題。";
+$("chatgptLink").href = "https://chatgpt.com/?q=" + encodeURIComponent(CHATGPT_COMPACT);
 if(!SR) showNoRecog();
 if(resumed){
 $("startBtn").textContent = "繼續訪談";
@@ -714,21 +761,51 @@ setTimeout(function(){ if(window.scrollY > 2) window.scrollTo({top:0, behavior:"
 });
 
 $("startBtn").addEventListener("click", function(){
+requestWakeLock();
 $("interviewCard").classList.remove("hidden");
 $("pageSummaryCard").classList.add("hidden");
 $("doneCard").classList.add("hidden");
 var prefix;
 if(resumed){
-prefix = "哲誠，歡迎回來。我們上次到第 " + QUESTIONS[idx].page + " 頁。規則一樣：慢慢來，不會催你，講完一題說「下一題」，我才會問下一題。我們繼續。";
+prefix = "哲誠，歡迎回來。我們上次到第 " + QUESTIONS[idx].page + " 頁。規則一樣：慢慢來，不會催你。題目唸完，請點答案框，點鍵盤上的麥克風慢慢講，講完說「下一題」，就會自動進下一題；也可以直接點「下一題」大按鈕。我們繼續。";
 }else{
 prefix = "哲誠你好，我是你的訪談小幫手。我們一起慢慢完成一對一表格，一共四頁、約 " + TOTAL +
-" 題，不用一次做完，累了隨時說「先休息」，答案會存好。最重要的規則是：你講完一題，說「下一題」，我才會問下一題；你不說，我就安靜等，絕對不會催你。想重聽題目就說「重複一次」。我們開始第一頁。";
+" 題，不用一次做完，累了隨時說「先休息」，答案會存好。操作方法是這樣：我唸完題目，會嗶一聲，你點一下答案框，再點鍵盤上的麥克風，慢慢講你的回答。講完，口頭說「下一題」，等一下下，我就會唸下一題。你不說下一題，我就安靜等，絕對不會催你。想重聽題目，就說「重複一次」，或點「重複問題」大按鈕。也可以不說口令，直接點「下一題」大按鈕。我們開始第一頁。";
 }
 resumed = true;
 $("interviewCard").scrollIntoView({behavior:"smooth", block:"start"});
 askCurrent(prefix);
 });
-$("answerBox").addEventListener("input", function(){ answers[idx] = this.value; save();});
+var wakeLock = null;
+function requestWakeLock(){
+try{
+if("wakeLock" in navigator && navigator.wakeLock.request){
+navigator.wakeLock.request("screen").then(function(wl){ wakeLock = wl; }).catch(function(){});
+}
+}catch(e){}
+}
+document.addEventListener("visibilitychange", function(){
+if(document.visibilityState === "visible" && (state === "asking" || state === "summary")) requestWakeLock();
+});
+var dictationTimer = null;
+$("answerBox").addEventListener("focus", function(){
+try{ this.setSelectionRange(this.value.length, this.value.length);}catch(e){}
+});
+$("answerBox").addEventListener("input", function(){
+answers[idx] = this.value; save();
+if(state !== "asking") return;
+var hit = detectTrailingCommand(this.value);
+if(dictationTimer) clearTimeout(dictationTimer);
+if(!hit) return;
+dictationTimer = setTimeout(function(){
+if(state !== "asking") return;
+var again = detectTrailingCommand($("answerBox").value);
+if(!again || again.command !== hit.command) return;
+$("answerBox").value = again.cleanText;
+answers[idx] = again.cleanText; save();
+executeCommand(again.command);
+}, 1500);
+});
 $("repeatBtn").addEventListener("click", function(){ speak(QUESTIONS[idx].prompt, startListening);});
 $("prevBtn").addEventListener("click", goPrevQuestion);
 $("nextBtn").addEventListener("click", goNextQuestion);
